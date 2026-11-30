@@ -28,11 +28,114 @@
       margin: 0;
       padding: 0;
       width: 100%;
-      height: 100%;
+      min-height: 100dvh;
       overflow-x: hidden;
       font-family: 'Inter', sans-serif;
       background: radial-gradient(circle at 50% 18%, #4c1159 0%, #230633 48%, #0e0217 100%);
       color: #fff;
+    }
+
+    .font-casino {
+      font-family: 'Cinzel', serif;
+    }
+
+    /* Ornate Gold Metallic Text & Borders */
+    .gold-text {
+      background: linear-gradient(180deg, #FFF7CC 0%, #FACC15 48%, #CA8A04 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.85));
+    }
+
+    .gold-frame {
+      border: 2px solid #FACC15;
+      box-shadow:
+        0 0 0 1.5px #78350F,
+        0 8px 22px rgba(0, 0, 0, 0.75),
+        inset 0 0 12px rgba(250, 204, 21, 0.22);
+    }
+
+    @media (min-width: 640px) {
+      .gold-frame {
+        border-width: 3px;
+        box-shadow:
+          0 0 0 2px #78350F,
+          0 10px 30px rgba(0, 0, 0, 0.75),
+          inset 0 0 18px rgba(250, 204, 21, 0.25);
+      }
+    }
+
+    /* Multiplier Pill Bar */
+    .mult-pill {
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      background: rgba(20, 6, 36, 0.88);
+      border: 1.5px solid #78350F;
+      color: #A1A1AA;
+    }
+
+    .mult-pill.active {
+      background: linear-gradient(180deg, #FEF08A 0%, #EAB308 55%, #A16207 100%);
+      border-color: #FFFBEB;
+      color: #1F0900;
+      transform: scale(1.08);
+      box-shadow: 0 0 12px rgba(250, 204, 21, 0.85);
+    }
+
+    /* 5x4 Reel Grid & Playing Cards */
+    .reel-board-bg {
+      background: linear-gradient(180deg, #160626 0%, #2B0B3F 50%, #140522 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .reel-col {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      position: relative;
+      min-width: 0;
+    }
+
+    @media (min-width: 640px) {
+      .reel-col {
+        gap: 7px;
+      }
+    }
+
+    /* Standard & Golden Playing Card Styles */
+    .slot-card {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1.02;
+      max-height: 15.5dvh;
+      border-radius: 7px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+      .slot-card {
+        aspect-ratio: 4 / 4.2;
+        max-height: 112px;
+        border-radius: 10px;
+      }
+    }
+
+    .card-normal {
+      background: linear-gradient(145deg, #FFFFFF 0%, #F1F5F9 65%, #CBD5E1 100%);
+      border: 2px solid #94A3B8;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.45), inset 0 1px 0 #FFFFFF;
+    }
+
+    /* Super Ace Signature Golden Card */
+    .card-golden {
+      background: linear-gradient(145deg, #FEF9C3 0%, #FACC15 45%, #D97706 100%);
+      border: 2px solid #FFFBEB;
+      box-shadow: 0 0 10px rgba(250, 204, 21, 0.6), inset 0 0 8px rgba(255, 255, 255, 0.65);
     }
 
     .font-casino {
@@ -213,86 +316,47 @@
     /* Spin Button Metallic Gold Orb */
     .spin-orb {
       background: radial-gradient(circle at 35% 30%, #FEF08A 0%, #EAB308 48%, #854D0E 100%);
-      border: 4px solid #FFFBEB;
+      border: 3px solid #FFFBEB;
       box-shadow:
-        0 0 0 3px #78350F,
-        0 8px 20px rgba(0, 0, 0, 0.65),
-        inset 0 2px 6px rgba(255, 255, 255, 0.85);
+        0 0 0 2px #78350F,
+        0 6px 14px rgba(0, 0, 0, 0.65),
+        inset 0 2px 5px rgba(255, 255, 255, 0.85);
       transition: transform 0.12s ease, filter 0.15s ease;
     }
 
-    .spin-orb:hover:not(:disabled) {
-      filter: brightness(1.08);
-      transform: scale(1.04);
+    @media (min-width: 640px) {
+      .spin-orb {
+        border-width: 4px;
+        box-shadow:
+          0 0 0 3px #78350F,
+          0 8px 20px rgba(0, 0, 0, 0.65),
+          inset 0 2px 6px rgba(255, 255, 255, 0.85);
+      }
     }
-
-    .spin-orb:active:not(:disabled) {
-      transform: scale(0.95);
-    }
-
-    .spin-orb:disabled {
-      filter: grayscale(0.5) brightness(0.75);
-      cursor: not-allowed;
-    }
-
-    .spin-orb.free-spin-mode {
-      background: radial-gradient(circle at 35% 30%, #FECACA 0%, #DC2626 52%, #7F1D1D 100%);
-      border-color: #FACC15;
-    }
-
-    /* GCash Blue Accent Button */
-    .gcash-btn {
-      background: linear-gradient(135deg, #007DFE 0%, #0055D4 100%);
-      border: 2px solid #93C5FD;
-      box-shadow: 0 4px 12px rgba(0, 125, 254, 0.45);
-    }
-
-    .gcash-btn:hover {
-      filter: brightness(1.1);
-    }
-
-    /* Floating Particle Burst Canvas */
-    #fxCanvas {
-      pointer-events: none;
-      position: fixed;
-      inset: 0;
-      z-index: 40;
-    }
-  </style>
-</head>
-<body class="flex flex-col min-h-screen justify-between">
-
-  <!-- Particle Effects Canvas -->
-  <canvas id="fxCanvas"></canvas>
-
   <!-- =========================================================================
        TOP HUD BAR: BRANDING, COIN BALANCE & GCASH CASH-IN BUTTON
   ========================================================================== -->
-  <header class="w-full max-w-4xl mx-auto px-3 pt-2.5 sm:pt-4 flex items-center justify-between gap-2 z-20">
+  <header class="w-full max-w-4xl mx-auto px-2 sm:px-4 pt-2 sm:pt-3.5 flex items-center justify-between gap-1.5 sm:gap-2 z-20">
     <!-- Game Logo -->
-    <div class="flex items-center gap-2">
-      <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-yellow-300 via-amber-500 to-red-700 border-2 border-yellow-200 flex items-center justify-center shadow-lg">
-        <span class="text-black font-black text-lg sm:text-2xl">♠</span>
+    <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
+      <div class="w-7 h-7 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-gradient-to-br from-yellow-300 via-amber-500 to-red-700 border border-yellow-200 flex items-center justify-center shadow-lg shrink-0">
+        <span class="text-black font-black text-sm sm:text-xl">♠</span>
       </div>
-      <div>
-        <h1 class="font-casino gold-text text-lg sm:text-2xl font-black tracking-wider leading-none">
-          SUPER ACE
-        </h1>
-        <span class="text-[10px] sm:text-xs text-yellow-200/80 font-bold tracking-widest uppercase">
-          1024 Ways • Golden Cascade
-        </span>
+      <div class="leading-none truncate">
+        <div class="font-casino gold-text font-black text-xs sm:text-xl tracking-wide truncate">SUPER ACE</div>
+        <div class="text-[8px] sm:text-[10px] text-amber-200/80 font-bold tracking-wider uppercase hidden xs:block sm:block">Golden Scatter</div>
       </div>
     </div>
 
-    <!-- Coin Balance + GCash Cash-In CTA -->
-    <div class="flex items-center gap-2 sm:gap-3">
-      <div class="bg-black/65 border-2 border-yellow-500/80 rounded-full px-3 sm:px-4 py-1.5 flex items-center gap-2 shadow-inner">
-        <span class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-gradient-to-b from-yellow-200 to-amber-500 border border-yellow-100 text-amber-950 font-black text-xs flex items-center justify-center shadow">
+    <!-- Coin Balance + GCash Cash-In & Cash-Out CTAs -->
+    <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+      <div class="bg-black/70 border border-yellow-500/80 rounded-full px-2 sm:px-3.5 py-1 flex items-center gap-1 sm:gap-1.5 shadow-inner">
+        <span class="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-gradient-to-b from-yellow-200 to-amber-500 border border-yellow-100 text-amber-950 font-black text-[10px] flex items-center justify-center shadow shrink-0">
           ₱
         </span>
         <div class="flex flex-col leading-none">
-          <span class="text-[9px] text-yellow-300/80 font-bold uppercase">Coins</span>
-          <span id="coinBalanceDisplay" class="text-sm sm:text-lg font-black text-yellow-300 tracking-tight">
+          <span class="text-[7px] sm:text-[8px] text-yellow-300/80 font-bold uppercase">Coins</span>
+          <span id="coinBalanceDisplay" class="text-[11px] sm:text-base font-black text-yellow-300 tracking-tight tabular-nums">
             100.00
           </span>
         </div>
@@ -301,19 +365,30 @@
       <button
         id="openCashInBtn"
         type="button"
-        class="gcash-btn rounded-full px-3.5 sm:px-5 py-2 sm:py-2.5 text-white font-extrabold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer active:scale-95 transition"
+        class="gcash-btn rounded-full px-2 sm:px-3.5 py-1.5 sm:py-2 text-white font-extrabold text-[10px] sm:text-xs flex items-center gap-1 cursor-pointer active:scale-95 transition whitespace-nowrap"
       >
-        <span class="bg-white text-[#007DFE] font-black rounded-full w-4 h-4 sm:w-5 sm:h-5 flex items-center justify-center text-[11px] sm:text-xs">
-          G
+        <span class="bg-white text-[#007DFE] font-black rounded-full w-3.5 h-3.5 sm:w-4 sm:h-4 flex items-center justify-center text-[9px] sm:text-[10px]">
+          +
         </span>
         <span>CASH IN</span>
+      </button>
+
+      <button
+        id="openCashOutBtn"
+        type="button"
+        class="cashout-btn rounded-full px-2 sm:px-3.5 py-1.5 sm:py-2 text-amber-950 font-black text-[10px] sm:text-xs flex items-center gap-1 cursor-pointer active:scale-95 transition whitespace-nowrap"
+      >
+        <span class="bg-amber-950 text-yellow-300 font-black rounded-full w-3.5 h-3.5 sm:w-4 sm:h-4 flex items-center justify-center text-[9px] sm:text-[10px]">
+          ₱
+        </span>
+        <span>OUT</span>
       </button>
 
       <button
         id="soundToggleBtn"
         type="button"
         title="Toggle Sound"
-        class="bg-black/60 hover:bg-black/80 border border-yellow-500/50 rounded-full w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center text-base cursor-pointer"
+        class="bg-black/65 hover:bg-black/85 border border-yellow-500/50 rounded-full w-7 h-7 sm:w-9 sm:h-9 flex items-center justify-center text-xs sm:text-sm cursor-pointer shrink-0"
       >
         🔊
       </button>
@@ -323,26 +398,24 @@
   <!-- =========================================================================
        CENTER STAGE: COMBO MULTIPLIER BAR + 5x4 CASCADING REEL BOARD
   ========================================================================== -->
-  <main class="w-full max-w-3xl mx-auto px-2.5 sm:px-4 my-auto flex flex-col items-center gap-2 sm:gap-3 z-10">
+  <main class="w-full max-w-3xl mx-auto px-2 sm:px-4 my-auto flex flex-col items-center gap-1.5 sm:gap-2.5 z-10">
     <!-- Top Combo Multiplier Bar (x1, x2, x3, x5 | Free Spins: x2, x4, x6, x10) -->
-    <div class="w-full flex items-center justify-between bg-black/65 border-2 border-yellow-500/70 rounded-2xl px-3 sm:px-5 py-2 shadow-lg">
-      <div class="flex items-center gap-1.5">
-        <span id="modeBadge" class="bg-purple-900 border border-yellow-400/60 text-yellow-300 text-[10px] sm:text-xs font-extrabold px-2.5 py-1 rounded-lg uppercase tracking-wider">
-          Combo Multiplier
-        </span>
-      </div>
+    <div class="w-full flex items-center justify-between gap-1 bg-black/70 border border-yellow-500/70 rounded-xl sm:rounded-2xl px-2 sm:px-4 py-1.5 shadow-lg">
+      <span id="modeBadge" class="bg-purple-900/90 border border-yellow-400/60 text-yellow-300 text-[9px] sm:text-[11px] font-extrabold px-1.5 sm:px-2.5 py-0.5 rounded-md uppercase tracking-tight shrink-0">
+        Combo
+      </span>
 
-      <div id="multiplierBar" class="flex items-center gap-2 sm:gap-4">
-        <div data-step="0" class="mult-pill active font-casino font-black text-sm sm:text-xl px-3 sm:px-4 py-0.5 sm:py-1 rounded-xl">
+      <div id="multiplierBar" class="flex items-center gap-1 sm:gap-3">
+        <div data-step="0" class="mult-pill active font-casino font-black text-[11px] sm:text-lg px-2 sm:px-3.5 py-0.5 rounded-lg">
           x1
         </div>
-        <div data-step="1" class="mult-pill font-casino font-black text-sm sm:text-xl px-3 sm:px-4 py-0.5 sm:py-1 rounded-xl">
+        <div data-step="1" class="mult-pill font-casino font-black text-[11px] sm:text-lg px-2 sm:px-3.5 py-0.5 rounded-lg">
           x2
         </div>
-        <div data-step="2" class="mult-pill font-casino font-black text-sm sm:text-xl px-3 sm:px-4 py-0.5 sm:py-1 rounded-xl">
+        <div data-step="2" class="mult-pill font-casino font-black text-[11px] sm:text-lg px-2 sm:px-3.5 py-0.5 rounded-lg">
           x3
         </div>
-        <div data-step="3" class="mult-pill font-casino font-black text-sm sm:text-xl px-3 sm:px-4 py-0.5 sm:py-1 rounded-xl">
+        <div data-step="3" class="mult-pill font-casino font-black text-[11px] sm:text-lg px-2 sm:px-3.5 py-0.5 rounded-lg">
           x5
         </div>
       </div>
@@ -350,7 +423,7 @@
       <button
         id="paytableBtn"
         type="button"
-        class="text-xs font-extrabold text-yellow-300 hover:text-white underline cursor-pointer"
+        class="text-[10px] sm:text-xs font-extrabold text-yellow-300 hover:text-white underline cursor-pointer shrink-0 px-1"
       >
         Rules
       </button>
@@ -359,17 +432,17 @@
     <!-- Free Spins Active Banner (Hidden during normal play) -->
     <div
       id="freeSpinsBanner"
-      class="hidden w-full bg-gradient-to-r from-red-900 via-amber-600 to-red-900 border-2 border-yellow-300 rounded-xl py-1.5 px-4 text-center shadow-lg"
+      class="hidden w-full bg-gradient-to-r from-red-900 via-amber-600 to-red-900 border border-yellow-300 rounded-lg sm:rounded-xl py-1 px-3 text-center shadow-lg"
     >
-      <span class="font-casino font-black text-sm sm:text-lg text-yellow-100 tracking-wider">
-        ★ FREE GAMES REMAINING: <span id="freeSpinsCount" class="text-white text-lg sm:text-xl">10</span> (2X MULTIPLIERS!) ★
+      <span class="font-casino font-black text-[11px] sm:text-base text-yellow-100 tracking-wide">
+        ★ FREE GAMES: <span id="freeSpinsCount" class="text-white text-xs sm:text-lg">10</span> (2X MULT!) ★
       </span>
     </div>
 
     <!-- 5x4 Slot Machine Frame -->
-    <div class="gold-frame reel-board-bg w-full rounded-2xl p-2 sm:p-3.5 relative">
+    <div class="gold-frame reel-board-bg w-full rounded-xl sm:rounded-2xl p-1.5 sm:p-3 relative">
       <!-- 5 Columns x 4 Rows Grid -->
-      <div id="reelGrid" class="grid grid-cols-5 gap-1.5 sm:gap-2.5 w-full">
+      <div id="reelGrid" class="grid grid-cols-5 gap-1 sm:gap-2 w-full">
         <div class="reel-col" id="col-0"></div>
         <div class="reel-col" id="col-1"></div>
         <div class="reel-col" id="col-2"></div>
@@ -380,25 +453,25 @@
       <!-- Win Announcement Toast Overlay inside Reel Frame -->
       <div
         id="winBanner"
-        class="pointer-events-none hidden absolute inset-0 flex flex-col items-center justify-center bg-black/55 backdrop-blur-[1px] z-20"
+        class="pointer-events-none hidden absolute inset-0 flex flex-col items-center justify-center bg-black/60 backdrop-blur-[1px] z-20 px-2 text-center"
       >
-        <div id="winTitle" class="font-casino gold-text text-3xl sm:text-5xl font-black tracking-wider uppercase">
+        <div id="winTitle" class="font-casino gold-text text-xl sm:text-4xl font-black tracking-wider uppercase">
           BIG WIN!
         </div>
-        <div class="mt-1 bg-black/85 border-2 border-yellow-400 rounded-full px-6 py-1.5 text-yellow-300 font-black text-xl sm:text-3xl shadow-xl">
+        <div class="mt-1 bg-black/85 border-2 border-yellow-400 rounded-full px-4 sm:px-6 py-1 text-yellow-300 font-black text-sm sm:text-2xl shadow-xl">
           +<span id="winBannerAmount">0.00</span> COINS
         </div>
       </div>
     </div>
 
     <!-- Status / Last Win Ticker Bar -->
-    <div class="w-full flex items-center justify-between bg-black/60 border border-yellow-500/40 rounded-xl px-3 sm:px-4 py-1.5 text-xs sm:text-sm">
+    <div class="w-full flex items-center justify-between gap-2 bg-black/65 border border-yellow-500/40 rounded-lg sm:rounded-xl px-2.5 sm:px-4 py-1 text-[10px] sm:text-xs">
       <span id="statusTicker" class="text-yellow-100/90 font-semibold truncate">
         Golden Cards flip into Jokers on win! 3+ Scatters = 10 Free Games.
       </span>
-      <div class="flex items-center gap-1.5 flex-shrink-0 ml-2">
+      <div class="flex items-center gap-1 shrink-0">
         <span class="text-gray-400 font-bold">WIN:</span>
-        <span id="lastWinDisplay" class="text-yellow-400 font-black text-sm sm:text-base">0.00</span>
+        <span id="lastWinDisplay" class="text-yellow-400 font-black text-xs sm:text-sm tabular-nums">0.00</span>
       </div>
     </div>
   </main>
@@ -406,36 +479,36 @@
   <!-- =========================================================================
        BOTTOM CONTROL DECK: BET CONTROLS, TURBO, SPIN ORB, AUTO-SPIN
   ========================================================================== -->
-  <footer class="w-full max-w-3xl mx-auto px-3 pb-3 sm:pb-5 pt-1 z-20">
-    <div class="bg-black/75 border-2 border-yellow-500/70 rounded-2xl px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2 shadow-2xl">
+  <footer class="w-full max-w-3xl mx-auto px-2 sm:px-4 pb-2 sm:pb-4 pt-1 z-20" style="padding-bottom: max(0.5rem, env(safe-area-inset-bottom));">
+    <div class="bg-black/80 border border-yellow-500/70 rounded-xl sm:rounded-2xl px-2 sm:px-4 py-1.5 sm:py-2 flex items-center justify-between gap-1.5 sm:gap-3 shadow-2xl">
       <!-- Bet Selector (- / +) -->
-      <div class="flex items-center gap-1.5 sm:gap-2">
+      <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
         <button
           id="betDownBtn"
           type="button"
-          class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-purple-950 hover:bg-purple-800 border border-yellow-400/70 text-yellow-300 font-black text-lg flex items-center justify-center cursor-pointer active:scale-90"
+          class="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-purple-950 hover:bg-purple-800 border border-yellow-400/70 text-yellow-300 font-black text-sm sm:text-base flex items-center justify-center cursor-pointer active:scale-90"
         >
           -
         </button>
-        <div class="flex flex-col items-center min-w-[64px] sm:min-w-[82px]">
-          <span class="text-[9px] sm:text-[10px] text-gray-400 font-bold uppercase">Bet Coins</span>
-          <span id="betAmountDisplay" class="text-sm sm:text-lg font-black text-white">5</span>
+        <div class="flex flex-col items-center min-w-[42px] sm:min-w-[68px]">
+          <span class="text-[8px] sm:text-[9px] text-gray-400 font-bold uppercase">Bet</span>
+          <span id="betAmountDisplay" class="text-xs sm:text-base font-black text-white tabular-nums">5</span>
         </div>
         <button
           id="betUpBtn"
           type="button"
-          class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-purple-950 hover:bg-purple-800 border border-yellow-400/70 text-yellow-300 font-black text-lg flex items-center justify-center cursor-pointer active:scale-90"
+          class="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-purple-950 hover:bg-purple-800 border border-yellow-400/70 text-yellow-300 font-black text-sm sm:text-base flex items-center justify-center cursor-pointer active:scale-90"
         >
           +
         </button>
       </div>
 
-      <!-- Center Spin Orb & Turbo Toggle -->
-      <div class="flex items-center gap-2.5 sm:gap-4">
+      <!-- Center Spin Orb & Turbo / Auto Toggles -->
+      <div class="flex items-center gap-1.5 sm:gap-3">
         <button
           id="turboBtn"
           type="button"
-          class="px-2.5 sm:px-3.5 py-2 rounded-xl bg-purple-950 border border-yellow-500/50 text-gray-300 font-extrabold text-[11px] sm:text-xs uppercase tracking-wider cursor-pointer transition"
+          class="px-2 sm:px-3 py-1.5 sm:py-2 rounded-lg sm:rounded-xl bg-purple-950 border border-yellow-500/50 text-gray-300 font-extrabold text-[10px] sm:text-xs uppercase tracking-tight cursor-pointer transition whitespace-nowrap"
         >
           ⚡ Turbo
         </button>
@@ -443,26 +516,26 @@
         <button
           id="spinBtn"
           type="button"
-          class="spin-orb w-16 h-16 sm:w-20 sm:h-20 rounded-full flex flex-col items-center justify-center text-amber-950 font-black cursor-pointer"
+          class="spin-orb w-13 h-13 sm:w-18 sm:h-18 w-[52px] h-[52px] sm:w-[72px] sm:h-[72px] rounded-full flex flex-col items-center justify-center text-amber-950 font-black cursor-pointer shrink-0"
         >
-          <span id="spinBtnIcon" class="text-xl sm:text-2xl leading-none">↻</span>
-          <span id="spinBtnLabel" class="text-[10px] sm:text-xs tracking-wider uppercase mt-0.5">SPIN</span>
+          <span id="spinBtnIcon" class="text-base sm:text-xl leading-none">↻</span>
+          <span id="spinBtnLabel" class="text-[9px] sm:text-[11px] tracking-wider uppercase mt-0.5">SPIN</span>
         </button>
 
         <button
           id="autoSpinBtn"
           type="button"
-          class="px-2.5 sm:px-3.5 py-2 rounded-xl bg-purple-950 border border-yellow-500/50 text-gray-300 font-extrabold text-[11px] sm:text-xs uppercase tracking-wider cursor-pointer transition"
+          class="px-2 sm:px-3 py-1.5 sm:py-2 rounded-lg sm:rounded-xl bg-purple-950 border border-yellow-500/50 text-gray-300 font-extrabold text-[10px] sm:text-xs uppercase tracking-tight cursor-pointer transition whitespace-nowrap"
         >
           🔄 Auto
         </button>
       </div>
 
-      <!-- Quick Cash-In Shortcut on Mobile/Desktop Deck -->
+      <!-- Quick Cash-In Shortcut on Desktop Deck -->
       <button
         id="deckCashInBtn"
         type="button"
-        class="hidden sm:flex flex-col items-center justify-center px-3 py-1.5 rounded-xl bg-[#007DFE]/20 hover:bg-[#007DFE]/35 border border-[#007DFE] text-sky-300 font-extrabold text-xs cursor-pointer"
+        class="hidden md:flex flex-col items-center justify-center px-3 py-1.5 rounded-xl bg-[#007DFE]/20 hover:bg-[#007DFE]/35 border border-[#007DFE] text-sky-300 font-extrabold text-xs cursor-pointer shrink-0"
       >
         <span>+ TOP UP</span>
         <span class="text-[10px] text-white/80">₱1 = 1 Coin</span>
@@ -471,120 +544,127 @@
   </footer>
 
   <!-- =========================================================================
-       GCASH CASH-IN MODAL (DIRECT TO 09395139237 — ARC ADRIAN TEJANO)
+       GCASH WALLET MODAL: CASH IN (₱1 = 1 COIN) & CASH OUT (500 COINS = ₱1)
   ========================================================================== -->
   <div
     id="cashInModal"
-    class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 overflow-y-auto"
+    class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-3 overflow-y-auto"
   >
-    <div class="bg-[#0F172A] border-2 border-[#007DFE] rounded-3xl w-full max-w-md overflow-hidden shadow-2xl my-auto">
+    <div class="bg-[#0F172A] border-2 border-[#007DFE] rounded-2xl sm:rounded-3xl w-full max-w-md max-h-[92dvh] flex flex-col overflow-hidden shadow-2xl my-auto">
       <!-- GCash Header -->
-      <div class="bg-gradient-to-r from-[#007DFE] to-[#0052B4] px-5 py-4 flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-full bg-white text-[#007DFE] font-black text-xl flex items-center justify-center shadow">
+      <div id="walletModalHeader" class="bg-gradient-to-r from-[#007DFE] to-[#0052B4] px-3.5 sm:px-5 py-2.5 sm:py-3.5 flex items-center justify-between transition-colors shrink-0">
+        <div class="flex items-center gap-2 min-w-0">
+          <div id="walletHeaderBadge" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white text-[#007DFE] font-black text-base sm:text-lg flex items-center justify-center shadow shrink-0">
             G
           </div>
-          <div>
-            <h2 class="text-white font-black text-base sm:text-lg leading-tight">GCash Direct Cash-In</h2>
-            <p class="text-sky-100 text-xs font-semibold">Instant 1:1 Conversion (₱1 = 1 Coin)</p>
+          <div class="min-w-0">
+            <h2 id="walletModalTitle" class="text-white font-black text-sm sm:text-base leading-tight truncate">GCash Wallet</h2>
+            <p id="walletModalSubtitle" class="text-sky-100 text-[10px] sm:text-xs font-semibold truncate">Cash In ₱1=1 Coin • Cash Out 500=₱1</p>
           </div>
         </div>
         <button
           id="closeCashInBtn"
           type="button"
-          class="w-8 h-8 rounded-full bg-black/25 hover:bg-black/45 text-white font-bold flex items-center justify-center cursor-pointer"
+          class="w-7 h-7 rounded-full bg-black/25 hover:bg-black/45 text-white font-bold text-xs flex items-center justify-center cursor-pointer shrink-0"
         >
           ✕
         </button>
       </div>
 
-      <!-- Modal Tabs: Deposit vs History -->
-      <div class="flex border-b border-slate-700 bg-slate-900/80">
+      <!-- Modal Tabs: Cash In vs Cash Out vs History -->
+      <div class="flex border-b border-slate-700 bg-slate-900/80 shrink-0">
         <button
           id="tabDepositBtn"
           type="button"
-          class="flex-1 py-2.5 text-xs sm:text-sm font-extrabold text-[#38BDF8] border-b-2 border-[#007DFE] cursor-pointer"
+          class="flex-1 py-2 text-[11px] sm:text-sm font-extrabold text-[#38BDF8] border-b-2 border-[#007DFE] cursor-pointer"
         >
-          1. Send GCash & Convert
+          Cash In
+        </button>
+        <button
+          id="tabCashOutBtn"
+          type="button"
+          class="flex-1 py-2 text-[11px] sm:text-sm font-extrabold text-slate-400 hover:text-white cursor-pointer"
+        >
+          Cash Out
         </button>
         <button
           id="tabHistoryBtn"
           type="button"
-          class="flex-1 py-2.5 text-xs sm:text-sm font-extrabold text-slate-400 hover:text-white cursor-pointer"
+          class="flex-1 py-2 text-[11px] sm:text-sm font-extrabold text-slate-400 hover:text-white cursor-pointer"
         >
-          Cash-In History (<span id="historyCountBadge">0</span>)
+          History (<span id="historyCountBadge">0</span>)
         </button>
       </div>
 
-      <!-- TAB 1: DEPOSIT FORM -->
-      <div id="depositTabContent" class="p-4 sm:p-5 flex flex-col gap-3.5">
+      <!-- TAB 1: CASH IN FORM -->
+      <div id="depositTabContent" class="p-3 sm:p-4 flex flex-col gap-2.5 sm:gap-3 overflow-y-auto">
         <!-- Recipient GCash Account Card -->
-        <div class="bg-slate-800/90 border border-sky-500/40 rounded-2xl p-3.5 flex flex-col gap-2">
+        <div class="bg-slate-800/90 border border-sky-500/40 rounded-xl sm:rounded-2xl p-2.5 sm:p-3 flex flex-col gap-1.5">
           <div class="flex items-center justify-between">
-            <span class="text-[11px] uppercase tracking-wider text-sky-300 font-bold">Send GCash Payment To:</span>
-            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-bold px-2 py-0.5 rounded-full">
-              Verified Recipient
+            <span class="text-[10px] uppercase tracking-wider text-sky-300 font-bold">Send GCash To:</span>
+            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[9px] font-bold px-2 py-0.5 rounded-full">
+              Verified
             </span>
           </div>
 
-          <div class="flex items-center justify-between bg-slate-900 rounded-xl px-3 py-2 border border-slate-700">
-            <div>
-              <div class="text-[10px] text-slate-400 font-semibold">GCash Mobile Number</div>
-              <div id="gcashNumberText" class="text-base sm:text-lg font-black text-white tracking-wider">
+          <div class="flex items-center justify-between bg-slate-900 rounded-lg sm:rounded-xl px-2.5 py-1.5 border border-slate-700 gap-2">
+            <div class="min-w-0">
+              <div class="text-[9px] text-slate-400 font-semibold">GCash Number</div>
+              <div id="gcashNumberText" class="text-sm sm:text-base font-black text-white tracking-wider truncate">
                 09395139237
               </div>
             </div>
             <button
               id="copyGcashNumBtn"
               type="button"
-              class="bg-[#007DFE] hover:bg-sky-500 text-white text-xs font-extrabold px-3 py-1.5 rounded-lg cursor-pointer active:scale-95 transition"
+              class="bg-[#007DFE] hover:bg-sky-500 text-white text-[11px] font-extrabold px-2.5 py-1 rounded-lg cursor-pointer active:scale-95 transition shrink-0"
             >
               Copy
             </button>
           </div>
 
-          <div class="flex items-center justify-between bg-slate-900 rounded-xl px-3 py-2 border border-slate-700">
+          <div class="flex items-center justify-between bg-slate-900 rounded-lg sm:rounded-xl px-2.5 py-1.5 border border-slate-700">
             <div>
-              <div class="text-[10px] text-slate-400 font-semibold">Account Name</div>
-              <div class="text-sm sm:text-base font-extrabold text-yellow-300">
+              <div class="text-[9px] text-slate-400 font-semibold">Account Name</div>
+              <div class="text-xs sm:text-sm font-extrabold text-yellow-300">
                 Arc Adrian Tejano
               </div>
             </div>
-            <span class="text-xs text-slate-400 font-bold">GCash Express</span>
+            <span class="text-[10px] text-slate-400 font-bold">₱1 = 1 Coin</span>
           </div>
         </div>
 
         <!-- Preset Amount Buttons -->
         <div>
-          <label class="block text-xs font-bold text-slate-300 mb-1.5">
-            Select Cash-In Amount (PHP):
+          <label class="block text-[11px] font-bold text-slate-300 mb-1">
+            Select Amount (PHP):
           </label>
-          <div class="grid grid-cols-3 gap-2">
-            <button type="button" data-amt="20" class="preset-amt-btn bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-xl py-2 text-sm font-extrabold text-white cursor-pointer">
+          <div class="grid grid-cols-3 gap-1.5 sm:gap-2">
+            <button type="button" data-amt="20" class="preset-amt-btn bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-lg sm:rounded-xl py-1.5 text-xs sm:text-sm font-extrabold text-white cursor-pointer">
               ₱20
             </button>
-            <button type="button" data-amt="50" class="preset-amt-btn bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-xl py-2 text-sm font-extrabold text-white cursor-pointer">
+            <button type="button" data-amt="50" class="preset-amt-btn bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-lg sm:rounded-xl py-1.5 text-xs sm:text-sm font-extrabold text-white cursor-pointer">
               ₱50
             </button>
-            <button type="button" data-amt="100" class="preset-amt-btn bg-[#007DFE]/30 border-2 border-[#007DFE] rounded-xl py-2 text-sm font-extrabold text-sky-300 cursor-pointer">
+            <button type="button" data-amt="100" class="preset-amt-btn bg-[#007DFE]/30 border-2 border-[#007DFE] rounded-lg sm:rounded-xl py-1.5 text-xs sm:text-sm font-extrabold text-sky-300 cursor-pointer">
               ₱100
             </button>
-            <button type="button" data-amt="200" class="preset-amt-btn bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-xl py-2 text-sm font-extrabold text-white cursor-pointer">
+            <button type="button" data-amt="200" class="preset-amt-btn bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-lg sm:rounded-xl py-1.5 text-xs sm:text-sm font-extrabold text-white cursor-pointer">
               ₱200
             </button>
-            <button type="button" data-amt="500" class="preset-amt-btn bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-xl py-2 text-sm font-extrabold text-white cursor-pointer">
+            <button type="button" data-amt="500" class="preset-amt-btn bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-lg sm:rounded-xl py-1.5 text-xs sm:text-sm font-extrabold text-white cursor-pointer">
               ₱500
             </button>
-            <button type="button" data-amt="1000" class="preset-amt-btn bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-xl py-2 text-sm font-extrabold text-white cursor-pointer">
+            <button type="button" data-amt="1000" class="preset-amt-btn bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-lg sm:rounded-xl py-1.5 text-xs sm:text-sm font-extrabold text-white cursor-pointer">
               ₱1,000
             </button>
           </div>
         </div>
 
         <!-- Custom Amount Input & Live Coin Conversion Preview -->
-        <div class="grid grid-cols-2 gap-2.5 items-center">
+        <div class="grid grid-cols-2 gap-2 items-center">
           <div>
-            <label for="cashInAmountInput" class="block text-[11px] font-bold text-slate-300 mb-1">
+            <label for="cashInAmountInput" class="block text-[10px] font-bold text-slate-300 mb-0.5">
               Amount Sent (₱)
             </label>
             <input
@@ -593,12 +673,12 @@
               min="1"
               max="50000"
               value="100"
-              class="w-full bg-slate-900 border border-slate-600 focus:border-[#007DFE] rounded-xl px-3 py-2 text-white font-black text-base outline-none"
+              class="w-full bg-slate-900 border border-slate-600 focus:border-[#007DFE] rounded-lg sm:rounded-xl px-2.5 py-1.5 text-white font-black text-sm outline-none"
             />
           </div>
-          <div class="bg-amber-500/15 border border-yellow-500/50 rounded-xl px-3 py-2 text-center">
-            <div class="text-[10px] text-yellow-200/80 font-bold uppercase">You Receive</div>
-            <div class="text-base sm:text-lg font-black text-yellow-300">
+          <div class="bg-amber-500/15 border border-yellow-500/50 rounded-lg sm:rounded-xl px-2.5 py-1.5 text-center">
+            <div class="text-[9px] text-yellow-200/80 font-bold uppercase">You Receive</div>
+            <div class="text-sm sm:text-base font-black text-yellow-300">
               <span id="convertedCoinsPreview">100</span> Coins
             </div>
           </div>
@@ -606,275 +686,156 @@
 
         <!-- GCash Reference Number Input -->
         <div>
-          <label for="gcashRefInput" class="block text-[11px] font-bold text-slate-300 mb-1">
-            GCash Reference No. (from your GCash receipt)
+          <label for="gcashRefInput" class="block text-[10px] font-bold text-slate-300 mb-0.5">
+            GCash Reference No.
           </label>
           <input
             id="gcashRefInput"
             type="text"
             maxlength="20"
             placeholder="e.g. 9012345678901"
-            class="w-full bg-slate-900 border border-slate-600 focus:border-[#007DFE] rounded-xl px-3 py-2 text-white font-bold text-sm outline-none"
+            class="w-full bg-slate-900 border border-slate-600 focus:border-[#007DFE] rounded-lg sm:rounded-xl px-2.5 py-1.5 text-white font-bold text-xs sm:text-sm outline-none"
           />
         </div>
 
         <!-- Feedback Message -->
-        <div id="cashInMessage" class="hidden text-xs font-bold px-3 py-2 rounded-xl"></div>
+        <div id="cashInMessage" class="hidden text-[11px] font-bold px-2.5 py-1.5 rounded-lg sm:rounded-xl"></div>
 
         <!-- Submit Conversion Button -->
         <button
           id="confirmCashInBtn"
           type="button"
-          class="w-full bg-gradient-to-r from-[#007DFE] to-[#0055D4] hover:brightness-110 text-white font-black text-sm sm:text-base py-3 rounded-xl shadow-lg cursor-pointer active:scale-98 transition"
+          class="w-full bg-gradient-to-r from-[#007DFE] to-[#0055D4] hover:brightness-110 text-white font-black text-xs sm:text-sm py-2.5 rounded-lg sm:rounded-xl shadow-lg cursor-pointer active:scale-98 transition"
         >
           Confirm Payment & Add Coins
         </button>
       </div>
 
-      <!-- TAB 2: TRANSACTION HISTORY -->
-      <div id="historyTabContent" class="hidden p-4 sm:p-5 max-h-[380px] overflow-y-auto">
+      <!-- TAB 2: CASH OUT FORM (500 COINS = ₱1.00) -->
+      <div id="cashOutTabContent" class="hidden p-3 sm:p-4 flex flex-col gap-2.5 sm:gap-3 overflow-y-auto">
+        <!-- Conversion Rate & Withdrawable Balance Banner -->
+        <div class="bg-gradient-to-r from-amber-500/20 via-yellow-500/15 to-amber-500/20 border border-yellow-500/50 rounded-xl sm:rounded-2xl p-2.5 sm:p-3 flex items-center justify-between gap-2">
+          <div>
+            <div class="text-[9px] uppercase tracking-wider text-yellow-300 font-extrabold">
+              Rate: 500 Coins = ₱1.00
+            </div>
+            <div class="text-[11px] text-slate-200 font-semibold mt-0.5">
+              Balance: <span id="cashOutAvailableCoins" class="font-black text-yellow-300">100</span> Coins
+            </div>
+          </div>
+          <div class="bg-slate-900/90 border border-yellow-500/40 rounded-lg px-2.5 py-1 text-right shrink-0">
+            <div class="text-[9px] text-slate-400 font-bold uppercase">Max Payout</div>
+            <div class="text-sm sm:text-base font-black text-emerald-400">
+              ₱<span id="maxWithdrawablePhp">0</span>.00
+            </div>
+          </div>
+        </div>
+
+        <!-- Player's GCash Recipient Details -->
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label for="cashOutGcashNumber" class="block text-[10px] font-bold text-slate-300 mb-0.5">
+              Your GCash No.
+            </label>
+            <input
+              id="cashOutGcashNumber"
+              type="tel"
+              maxlength="13"
+              placeholder="09XXXXXXXXX"
+              class="w-full bg-slate-900 border border-slate-600 focus:border-yellow-400 rounded-lg sm:rounded-xl px-2.5 py-1.5 text-white font-bold text-xs sm:text-sm outline-none"
+            />
+          </div>
+          <div>
+            <label for="cashOutGcashName" class="block text-[10px] font-bold text-slate-300 mb-0.5">
+              GCash Name
+            </label>
+            <input
+              id="cashOutGcashName"
+              type="text"
+              maxlength="40"
+              placeholder="Account Name"
+              class="w-full bg-slate-900 border border-slate-600 focus:border-yellow-400 rounded-lg sm:rounded-xl px-2.5 py-1.5 text-white font-bold text-xs sm:text-sm outline-none"
+            />
+          </div>
+        </div>
+
+        <!-- Quick-Select Coin Presets -->
+        <div>
+          <label class="block text-[11px] font-bold text-slate-300 mb-1">
+            Select Coins (500 Coins = ₱1):
+          </label>
+          <div class="grid grid-cols-3 gap-1.5 sm:gap-2">
+            <button type="button" data-coins="500" class="preset-cashout-btn bg-amber-500/25 border-2 border-yellow-400 rounded-lg sm:rounded-xl py-1 px-1 text-center cursor-pointer">
+              <div class="text-[11px] sm:text-xs font-black text-yellow-300">500 Coins</div>
+              <div class="text-[9px] font-bold text-emerald-300">= ₱1.00</div>
+            </button>
+            <button type="button" data-coins="2500" class="preset-cashout-btn bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-lg sm:rounded-xl py-1 px-1 text-center cursor-pointer">
+              <div class="text-[11px] sm:text-xs font-black text-white">2,500 Coins</div>
+              <div class="text-[9px] font-bold text-emerald-300">= ₱5.00</div>
+            </button>
+            <button type="button" data-coins="5000" class="preset-cashout-btn bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-lg sm:rounded-xl py-1 px-1 text-center cursor-pointer">
+              <div class="text-[11px] sm:text-xs font-black text-white">5,000 Coins</div>
+              <div class="text-[9px] font-bold text-emerald-300">= ₱10.00</div>
+            </button>
+            <button type="button" data-coins="10000" class="preset-cashout-btn bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-lg sm:rounded-xl py-1 px-1 text-center cursor-pointer">
+              <div class="text-[11px] sm:text-xs font-black text-white">10,000 Coins</div>
+              <div class="text-[9px] font-bold text-emerald-300">= ₱20.00</div>
+            </button>
+            <button type="button" data-coins="25000" class="preset-cashout-btn bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-lg sm:rounded-xl py-1 px-1 text-center cursor-pointer">
+              <div class="text-[11px] sm:text-xs font-black text-white">25,000 Coins</div>
+              <div class="text-[9px] font-bold text-emerald-300">= ₱50.00</div>
+            </button>
+            <button type="button" id="cashOutMaxBtn" class="bg-slate-800 hover:bg-slate-700 border border-yellow-500/60 rounded-lg sm:rounded-xl py-1 px-1 text-center cursor-pointer">
+              <div class="text-[11px] sm:text-xs font-black text-yellow-300">MAX</div>
+              <div class="text-[9px] font-bold text-slate-300">Eligible</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Custom Coin Input & Live PHP Payout Preview -->
+        <div class="grid grid-cols-2 gap-2 items-center">
+          <div>
+            <label for="cashOutCoinsInput" class="block text-[10px] font-bold text-slate-300 mb-0.5">
+              Coins (Min 500)
+            </label>
+            <input
+              id="cashOutCoinsInput"
+              type="number"
+              min="500"
+              step="500"
+              value="500"
+              class="w-full bg-slate-900 border border-slate-600 focus:border-yellow-400 rounded-lg sm:rounded-xl px-2.5 py-1.5 text-white font-black text-sm outline-none"
+            />
+          </div>
+          <div class="bg-emerald-500/15 border border-emerald-500/50 rounded-lg sm:rounded-xl px-2.5 py-1.5 text-center">
+            <div class="text-[9px] text-emerald-200/80 font-bold uppercase">GCash Payout</div>
+            <div class="text-sm sm:text-base font-black text-emerald-400">
+              ₱<span id="cashOutPhpPreview">1.00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feedback / Receipt Message -->
+        <div id="cashOutMessage" class="hidden text-[11px] font-bold px-2.5 py-1.5 rounded-lg sm:rounded-xl leading-snug"></div>
+
+        <!-- Submit Cash Out Button -->
+        <button
+          id="confirmCashOutBtn"
+          type="button"
+          class="w-full bg-gradient-to-r from-amber-500 to-amber-700 hover:brightness-110 text-amber-950 font-black text-xs sm:text-sm py-2.5 rounded-lg sm:rounded-xl shadow-lg cursor-pointer active:scale-98 transition"
+        >
+          Confirm Cash Out via GCash
+        </button>
+      </div>
+
+      <!-- TAB 3: TRANSACTION HISTORY (CASH IN & CASH OUT) -->
+      <div id="historyTabContent" class="hidden p-3 sm:p-4 max-h-[65dvh] overflow-y-auto">
         <div id="historyList" class="flex flex-col gap-2 text-xs">
-          <p class="text-slate-400 text-center py-6">No cash-in transactions yet.</p>
+          <p class="text-slate-400 text-center py-6">No wallet transactions yet.</p>
         </div>
       </div>
     </div>
   </div>
-
-  <!-- =========================================================================
-       PAYTABLE & RULES MODAL
-  ========================================================================== -->
-  <div
-    id="rulesModal"
-    class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
-  >
-    <div class="bg-[#1E0936] border-2 border-yellow-400 rounded-3xl w-full max-w-md p-5 text-white shadow-2xl">
-      <div class="flex items-center justify-between border-b border-yellow-500/30 pb-3 mb-3">
-        <h3 class="font-casino gold-text text-xl font-black">SUPER ACE RULES</h3>
-        <button id="closeRulesBtn" type="button" class="text-yellow-300 font-black text-lg cursor-pointer">✕</button>
-      </div>
-      <ul class="space-y-2.5 text-xs sm:text-sm text-purple-100 leading-relaxed">
-        <li><strong class="text-yellow-300">• 1024 Ways to Win:</strong> Match 3, 4, or 5 identical card symbols on adjacent reels starting from the leftmost reel (Reel 1).</li>
-        <li><strong class="text-yellow-300">• Golden Cards → Wild Jokers:</strong> Golden-backed cards appear on Reels 2, 3, and 4. When part of a winning combination, they flip into <span class="text-sky-300 font-bold">Little Joker</span> or <span class="text-red-400 font-bold">Big Joker</span> Wilds (which replicate to extra positions!).</li>
-        <li><strong class="text-yellow-300">• Cascading Combo Multipliers:</strong> Winning symbols shatter and new cards drop in. Consecutive wins multiply payouts by <strong>x1 → x2 → x3 → x5</strong>!</li>
-        <li><strong class="text-yellow-300">• Free Games:</strong> Land <strong>3+ Golden Scatters</strong> anywhere to win <strong>10 Free Spins</strong> with doubled multipliers (<strong>x2 → x4 → x6 → x10</strong>).</li>
-        <li><strong class="text-sky-300">• GCash 1:1 Conversion:</strong> Every ₱1 sent to <strong>09395139237 (Arc Adrian Tejano)</strong> converts directly into <strong>1 Game Coin</strong>.</li>
-      </ul>
-    </div>
-  </div>
-
-  <script>
-    /* =========================================================================
-       1. SYNTHESIZED WEB AUDIO SOUND EFFECTS (NO EXTERNAL MP3s REQUIRED)
-    ========================================================================= */
-    const AudioEngine = (() => {
-      let ctx = null;
-      let muted = false;
-
-      function ensureCtx() {
-        if (!ctx) {
-          ctx = new (window.AudioContext || window.webkitAudioContext)();
-        }
-        if (ctx.state === "suspended") {
-          ctx.resume();
-        }
-      }
-
-      function playTone(freq, type, duration, gainVal = 0.12, endFreq = null, delay = 0) {
-        if (muted) return;
-        try {
-          ensureCtx();
-          const now = ctx.currentTime + delay;
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = type;
-          osc.frequency.setValueAtTime(freq, now);
-          if (endFreq) {
-            osc.frequency.exponentialRampToValueAtTime(endFreq, now + duration);
-          }
-          gain.gain.setValueAtTime(gainVal, now);
-          gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now);
-          osc.stop(now + duration);
-        } catch (e) {}
-      }
-
-      return {
-        toggleMute() {
-          muted = !muted;
-          return muted;
-        },
-        spinStart() {
-          playTone(220, "triangle", 0.12, 0.12, 440);
-        },
-        reelStop(colIndex) {
-          playTone(150 + colIndex * 28, "sine", 0.08, 0.14, 90);
-        },
-        cardWin(comboStep) {
-          const base = 440 + comboStep * 110;
-          playTone(base, "triangle", 0.18, 0.14, base * 1.25, 0);
-          playTone(base * 1.5, "sine", 0.22, 0.12, base * 1.75, 0.07);
-        },
-        goldFlip() {
-          playTone(780, "sine", 0.2, 0.13, 1320);
-        },
-        bigWin() {
-          const notes = [523.25, 659.25, 783.99, 1046.5];
-          notes.forEach((n, idx) => {
-            playTone(n, "triangle", 0.35, 0.15, n * 1.02, idx * 0.11);
-          });
-        },
-        coinDeposit() {
-          playTone(987.77, "sine", 0.12, 0.15, null, 0);
-          playTone(1318.51, "sine", 0.32, 0.16, null, 0.1);
-        }
-      };
-    })();
-
-    /* =========================================================================
-       2. GAME SYMBOLS, PAYOUTS & STATE
-    ========================================================================= */
-    const SYMBOLS = {
-      A:  { id: "A",  label: "A",  suit: "♠", color: "#111827", pay3: 0.6, pay4: 1.5, pay5: 3.0, weight: 12 },
-      K:  { id: "K",  label: "K",  suit: "♥", color: "#DC2626", pay3: 0.5, pay4: 1.2, pay5: 2.5, weight: 14 },
-      Q:  { id: "Q",  label: "Q",  suit: "♦", color: "#DC2626", pay3: 0.4, pay4: 1.0, pay5: 2.0, weight: 15 },
-      J:  { id: "J",  label: "J",  suit: "♣", color: "#111827", pay3: 0.3, pay4: 0.8, pay5: 1.6, weight: 16 },
-      SPADE:   { id: "SPADE",   label: "♠", suit: "SPADE",   color: "#111827", pay3: 0.2, pay4: 0.5, pay5: 1.0, weight: 18 },
-      HEART:   { id: "HEART",   label: "♥", suit: "HEART",   color: "#DC2626", pay3: 0.2, pay4: 0.5, pay5: 1.0, weight: 18 },
-      DIAMOND: { id: "DIAMOND", label: "♦", suit: "DIAMOND", color: "#DC2626", pay3: 0.15, pay4: 0.4, pay5: 0.8, weight: 20 },
-      CLUB:    { id: "CLUB",    label: "♣", suit: "CLUB",    color: "#111827", pay3: 0.15, pay4: 0.4, pay5: 0.8, weight: 20 },
-      SCATTER: { id: "SCATTER", label: "★", suit: "SCATTER", color: "#78350F", pay3: 0, pay4: 0, pay5: 0, weight: 5 }
-    };
-
-    const REGULAR_KEYS = ["A", "K", "Q", "J", "SPADE", "HEART", "DIAMOND", "CLUB"];
-    const BET_STEPS = [1, 2, 5, 10, 20, 50, 100, 200];
-
-    const gameState = {
-      coins: parseFloat(localStorage.getItem("superAceCoins") || "100"),
-      betIndex: 2, // Default bet: 5 coins
-      isSpinning: false,
-      turbo: false,
-      autoSpin: false,
-      freeSpins: 0,
-      comboIndex: 0, // 0 -> 1 -> 2 -> 3
-      grid: [], // 5 cols x 4 rows of cell objects: { sym, isGolden, wildType: null | 'LITTLE' | 'BIG' }
-      cashInHistory: JSON.parse(localStorage.getItem("superAceCashInHistory") || "[]")
-    };
-
-    const BASE_MULTIPLIERS = [1, 2, 3, 5];
-    const FREE_MULTIPLIERS = [2, 4, 6, 10];
-
-    /* =========================================================================
-       3. DOM REFERENCES & INITIALIZATION
-    ========================================================================= */
-    const coinBalanceDisplay = document.getElementById("coinBalanceDisplay");
-    const betAmountDisplay = document.getElementById("betAmountDisplay");
-    const lastWinDisplay = document.getElementById("lastWinDisplay");
-    const statusTicker = document.getElementById("statusTicker");
-    const spinBtn = document.getElementById("spinBtn");
-    const freeSpinsBanner = document.getElementById("freeSpinsBanner");
-    const freeSpinsCount = document.getElementById("freeSpinsCount");
-    const winBanner = document.getElementById("winBanner");
-    const winTitle = document.getElementById("winTitle");
-    const winBannerAmount = document.getElementById("winBannerAmount");
-
-    function saveCoins() {
-      localStorage.setItem("superAceCoins", gameState.coins.toFixed(2));
-      coinBalanceDisplay.textContent = gameState.coins.toLocaleString("en-PH", {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-      });
-    }
-
-    function getCurrentBet() {
-      return BET_STEPS[gameState.betIndex];
-    }
-
-    function updateBetDisplay() {
-      betAmountDisplay.textContent = getCurrentBet();
-    }
-
-    function updateMultiplierUI() {
-      const mults = gameState.freeSpins > 0 ? FREE_MULTIPLIERS : BASE_MULTIPLIERS;
-      const pills = document.querySelectorAll("#multiplierBar .mult-pill");
-      pills.forEach((pill, idx) => {
-        pill.textContent = `x${mults[idx]}`;
-        pill.classList.toggle("active", idx === gameState.comboIndex);
-      });
-
-      if (gameState.freeSpins > 0) {
-        freeSpinsBanner.classList.remove("hidden");
-        freeSpinsCount.textContent = gameState.freeSpins;
-        spinBtn.classList.add("free-spin-mode");
-        document.getElementById("spinBtnLabel").textContent = "FREE";
-      } else {
-        freeSpinsBanner.classList.add("hidden");
-        spinBtn.classList.remove("free-spin-mode");
-        document.getElementById("spinBtnLabel").textContent = "SPIN";
-      }
-    }
-
-    /* =========================================================================
-       4. CARD GENERATION & RENDERING
-    ========================================================================= */
-    function generateRandomCell(colIndex, allowScatter = true) {
-      const pool = [];
-      REGULAR_KEYS.forEach((key) => {
-        for (let i = 0; i < SYMBOLS[key].weight; i++) {
-          pool.push(key);
-        }
-      });
-      if (allowScatter) {
-        for (let i = 0; i < SYMBOLS.SCATTER.weight; i++) {
-          pool.push("SCATTER");
-        }
-      }
-
-      const chosen = pool[Math.floor(Math.random() * pool.length)];
-      // Golden cards appear on middle reels (cols 1, 2, 3) for regular symbols
-      const canBeGolden = chosen !== "SCATTER" && colIndex >= 1 && colIndex <= 3;
-      const isGolden = canBeGolden && Math.random() < 0.24;
-
-      return {
-        sym: chosen,
-        isGolden,
-        wildType: null // null | "LITTLE" | "BIG"
-      };
-    }
-
-    function createCardElement(cell, col, row, animateDrop = false) {
-      const card = document.createElement("div");
-      card.dataset.col = col;
-      card.dataset.row = row;
-      card.className = "slot-card";
-      if (animateDrop) card.classList.add("anim-drop");
-
-      if (cell.wildType === "LITTLE") {
-        card.classList.add("card-wild-little");
-        card.innerHTML = `
-          <div class="text-xl sm:text-3xl">🃏</div>
-          <div class="font-casino font-black text-[9px] sm:text-xs text-sky-200 tracking-wider mt-0.5">WILD</div>
-        `;
-        return card;
-      }
-
-      if (cell.wildType === "BIG") {
-        card.classList.add("card-wild-big");
-        card.innerHTML = `
-          <div class="text-xl sm:text-3xl">👑</div>
-          <div class="font-casino font-black text-[9px] sm:text-xs text-yellow-300 tracking-wider mt-0.5">BIG WILD</div>
-        `;
-        return card;
-      }
-
-      if (cell.sym === "SCATTER") {
-        card.classList.add("card-scatter");
-        card.innerHTML = `
-          <div class="text-2xl sm:text-4xl drop-shadow">🪙</div>
-          <div class="bg-red-900/90 border border-yellow-200 text-yellow-200 font-black text-[8px] sm:text-[10px] px-1.5 py-0.2 rounded uppercase tracking-wider mt-0.5">
-            SCATTER
-          </div>
         `;
         return card;
       }
@@ -1291,23 +1252,96 @@
     document.getElementById("closeRulesBtn").addEventListener("click", () => rulesModal.classList.add("hidden"));
 
     /* =========================================================================
-       7. GCASH CASH-IN & 1:1 COIN CONVERSION SYSTEM
-          Recipient: 09395139237 (Arc Adrian Tejano)
-    ========================================================================= */
+       7. GCASH CASH-IN (₱1 = 1 COIN) & CASH-OUT (500 COINS = ₱1) SYSTEM
+          Cash-In Recipient: 09395139237 (Arc Adrian Tejano)
+    ========================================================================== */
     const cashInModal = document.getElementById("cashInModal");
     const cashInAmountInput = document.getElementById("cashInAmountInput");
     const convertedCoinsPreview = document.getElementById("convertedCoinsPreview");
     const gcashRefInput = document.getElementById("gcashRefInput");
     const cashInMessage = document.getElementById("cashInMessage");
 
-    function openCashInModal() {
+    const cashOutGcashNumber = document.getElementById("cashOutGcashNumber");
+    const cashOutGcashName = document.getElementById("cashOutGcashName");
+    const cashOutCoinsInput = document.getElementById("cashOutCoinsInput");
+    const cashOutPhpPreview = document.getElementById("cashOutPhpPreview");
+    const cashOutMessage = document.getElementById("cashOutMessage");
+
+    function updateCashOutBalances() {
+      const availEl = document.getElementById("cashOutAvailableCoins");
+      const maxPhpEl = document.getElementById("maxWithdrawablePhp");
+      if (!availEl || !maxPhpEl) return;
+
+      const maxPesos = Math.floor(gameState.coins / COINS_PER_PESO);
+      availEl.textContent = gameState.coins.toLocaleString("en-PH", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+      maxPhpEl.textContent = maxPesos.toLocaleString("en-PH");
+    }
+
+    function updateCashOutPreview() {
+      const rawCoins = Math.max(0, Math.floor(Number(cashOutCoinsInput.value) || 0));
+      const phpValue = rawCoins / COINS_PER_PESO;
+      cashOutPhpPreview.textContent = phpValue.toLocaleString("en-PH", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function switchWalletTab(tabName) {
+      const tabDepositBtn = document.getElementById("tabDepositBtn");
+      const tabCashOutBtn = document.getElementById("tabCashOutBtn");
+      const tabHistoryBtn = document.getElementById("tabHistoryBtn");
+
+      const depositTabContent = document.getElementById("depositTabContent");
+      const cashOutTabContent = document.getElementById("cashOutTabContent");
+      const historyTabContent = document.getElementById("historyTabContent");
+
+      const header = document.getElementById("walletModalHeader");
+      const badge = document.getElementById("walletHeaderBadge");
+      const title = document.getElementById("walletModalTitle");
+
+      // Reset tabs
+      [tabDepositBtn, tabCashOutBtn, tabHistoryBtn].forEach((btn) => {
+        btn.className = "flex-1 py-2.5 text-xs sm:text-sm font-extrabold text-slate-400 hover:text-white cursor-pointer";
+      });
+      [depositTabContent, cashOutTabContent, historyTabContent].forEach((el) => el.classList.add("hidden"));
+
+      if (tabName === "deposit") {
+        depositTabContent.classList.remove("hidden");
+        tabDepositBtn.className = "flex-1 py-2.5 text-xs sm:text-sm font-extrabold text-[#38BDF8] border-b-2 border-[#007DFE] cursor-pointer";
+        header.className = "bg-gradient-to-r from-[#007DFE] to-[#0052B4] px-5 py-4 flex items-center justify-between transition-colors";
+        badge.className = "w-9 h-9 rounded-full bg-white text-[#007DFE] font-black text-xl flex items-center justify-center shadow";
+        badge.textContent = "G";
+        title.textContent = "GCash Direct Cash-In";
+      } else if (tabName === "cashout") {
+        cashOutTabContent.classList.remove("hidden");
+        tabCashOutBtn.className = "flex-1 py-2.5 text-xs sm:text-sm font-extrabold text-yellow-300 border-b-2 border-yellow-400 cursor-pointer";
+        header.className = "bg-gradient-to-r from-amber-600 to-amber-800 px-5 py-4 flex items-center justify-between transition-colors";
+        badge.className = "w-9 h-9 rounded-full bg-amber-950 text-yellow-300 font-black text-xl flex items-center justify-center shadow";
+        badge.textContent = "₱";
+        title.textContent = "GCash Cash Out (500:1)";
+        updateCashOutBalances();
+        updateCashOutPreview();
+      } else {
+        historyTabContent.classList.remove("hidden");
+        tabHistoryBtn.className = "flex-1 py-2.5 text-xs sm:text-sm font-extrabold text-[#38BDF8] border-b-2 border-[#007DFE] cursor-pointer";
+        renderCashInHistory();
+      }
+    }
+
+    function openCashInModal(initialTab = "deposit") {
       cashInMessage.classList.add("hidden");
+      cashOutMessage.classList.add("hidden");
       cashInModal.classList.remove("hidden");
+      switchWalletTab(initialTab);
       renderCashInHistory();
     }
 
-    document.getElementById("openCashInBtn").addEventListener("click", openCashInModal);
-    document.getElementById("deckCashInBtn").addEventListener("click", openCashInModal);
+    document.getElementById("openCashInBtn").addEventListener("click", () => openCashInModal("deposit"));
+    document.getElementById("openCashOutBtn").addEventListener("click", () => openCashInModal("cashout"));
+    document.getElementById("deckCashInBtn").addEventListener("click", () => openCashInModal("deposit"));
     document.getElementById("closeCashInBtn").addEventListener("click", () => {
       cashInModal.classList.add("hidden");
     });
@@ -1348,26 +1382,10 @@
       convertedCoinsPreview.textContent = val.toLocaleString("en-PH");
     });
 
-    // Tabs inside GCash Modal
-    const tabDepositBtn = document.getElementById("tabDepositBtn");
-    const tabHistoryBtn = document.getElementById("tabHistoryBtn");
-    const depositTabContent = document.getElementById("depositTabContent");
-    const historyTabContent = document.getElementById("historyTabContent");
-
-    tabDepositBtn.addEventListener("click", () => {
-      depositTabContent.classList.remove("hidden");
-      historyTabContent.classList.add("hidden");
-      tabDepositBtn.className = "flex-1 py-2.5 text-xs sm:text-sm font-extrabold text-[#38BDF8] border-b-2 border-[#007DFE] cursor-pointer";
-      tabHistoryBtn.className = "flex-1 py-2.5 text-xs sm:text-sm font-extrabold text-slate-400 hover:text-white cursor-pointer";
-    });
-
-    tabHistoryBtn.addEventListener("click", () => {
-      historyTabContent.classList.remove("hidden");
-      depositTabContent.classList.add("hidden");
-      tabHistoryBtn.className = "flex-1 py-2.5 text-xs sm:text-sm font-extrabold text-[#38BDF8] border-b-2 border-[#007DFE] cursor-pointer";
-      tabDepositBtn.className = "flex-1 py-2.5 text-xs sm:text-sm font-extrabold text-slate-400 hover:text-white cursor-pointer";
-      renderCashInHistory();
-    });
+    // Tabs inside Wallet Modal
+    document.getElementById("tabDepositBtn").addEventListener("click", () => switchWalletTab("deposit"));
+    document.getElementById("tabCashOutBtn").addEventListener("click", () => switchWalletTab("cashout"));
+    document.getElementById("tabHistoryBtn").addEventListener("click", () => switchWalletTab("history"));
 
     function showCashInFeedback(msg, isError = false) {
       cashInMessage.textContent = msg;
@@ -1376,6 +1394,16 @@
         cashInMessage.classList.add("bg-red-500/20", "text-red-300", "border", "border-red-500/40");
       } else {
         cashInMessage.classList.add("bg-emerald-500/20", "text-emerald-300", "border", "border-emerald-500/40");
+      }
+    }
+
+    function showCashOutFeedback(msg, isError = false) {
+      cashOutMessage.innerHTML = msg;
+      cashOutMessage.classList.remove("hidden", "bg-red-500/20", "text-red-300", "border-red-500/40", "bg-emerald-500/20", "text-emerald-300", "border-emerald-500/40");
+      if (isError) {
+        cashOutMessage.classList.add("bg-red-500/20", "text-red-300", "border", "border-red-500/40");
+      } else {
+        cashOutMessage.classList.add("bg-emerald-500/20", "text-emerald-300", "border", "border-emerald-500/40");
       }
     }
 
@@ -1406,6 +1434,7 @@
       saveCoins();
 
       const record = {
+        type: "CASH IN",
         amountPhp: pesoAmount,
         coins: coinsAdded,
         refNo,
@@ -1424,30 +1453,124 @@
       statusTicker.textContent = `GCash Cash-In Verified: +${coinsAdded} Coins added to balance!`;
     });
 
-    function renderCashInHistory() {
-      const list = document.getElementById("historyList");
-      document.getElementById("historyCountBadge").textContent = gameState.cashInHistory.length;
+    // Cash-Out Preset Coin Buttons (500, 2500, 5000, 10000, 25000, MAX)
+    document.querySelectorAll(".preset-cashout-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const coinsVal = parseInt(btn.dataset.coins, 10);
+        cashOutCoinsInput.value = coinsVal;
+        updateCashOutPreview();
 
-      if (gameState.cashInHistory.length === 0) {
-        list.innerHTML = `<p class="text-slate-400 text-center py-6">No cash-in transactions yet.</p>`;
+        document.querySelectorAll(".preset-cashout-btn").forEach((b) => {
+          b.className = "preset-cashout-btn bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-xl py-1.5 px-1 text-center cursor-pointer";
+        });
+        btn.className = "preset-cashout-btn bg-amber-500/25 border-2 border-yellow-400 rounded-xl py-1.5 px-1 text-center cursor-pointer";
+      });
+    });
+
+    document.getElementById("cashOutMaxBtn").addEventListener("click", () => {
+      const maxEligibleCoins = Math.floor(gameState.coins / COINS_PER_PESO) * COINS_PER_PESO;
+      cashOutCoinsInput.value = maxEligibleCoins >= COINS_PER_PESO ? maxEligibleCoins : COINS_PER_PESO;
+      updateCashOutPreview();
+    });
+
+    cashOutCoinsInput.addEventListener("input", updateCashOutPreview);
+
+    // Confirm GCash Cash-Out (500 Coins = ₱1.00)
+    document.getElementById("confirmCashOutBtn").addEventListener("click", () => {
+      const userNumber = cashOutGcashNumber.value.trim();
+      const userName = cashOutGcashName.value.trim();
+      const coinsRequested = Math.floor(Number(cashOutCoinsInput.value) || 0);
+
+      if (!/^09\d{9}$/.test(userNumber.replace(/\s+/g, ""))) {
+        showCashOutFeedback("Please enter a valid 11-digit Philippine GCash mobile number (e.g., 09171234567).", true);
         return;
       }
 
-      list.innerHTML = gameState.cashInHistory
-        .map(
-          (tx) => `
-          <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-3 flex items-center justify-between">
-            <div>
-              <div class="font-extrabold text-white">₱${tx.amountPhp} → <span class="text-yellow-300">+${tx.coins} Coins</span></div>
-              <div class="text-[11px] text-slate-400">Ref: ${tx.refNo}</div>
-              <div class="text-[10px] text-slate-500">${tx.timestamp}</div>
+      if (userName.length < 2) {
+        showCashOutFeedback("Please enter your GCash Account Name.", true);
+        return;
+      }
+
+      if (coinsRequested < COINS_PER_PESO) {
+        showCashOutFeedback("Minimum Cash Out is 500 Coins (equivalent to ₱1.00).", true);
+        return;
+      }
+
+      if (coinsRequested % COINS_PER_PESO !== 0) {
+        showCashOutFeedback("Please enter coins in multiples of 500 (e.g., 500, 1,000, 2,500 Coins).", true);
+        return;
+      }
+
+      if (coinsRequested > gameState.coins) {
+        showCashOutFeedback(`Insufficient Coins! You currently have ${gameState.coins.toFixed(2)} Coins.`, true);
+        return;
+      }
+
+      const phpPayout = coinsRequested / COINS_PER_PESO;
+      gameState.coins = Number((gameState.coins - coinsRequested).toFixed(2));
+      saveCoins();
+
+      const ticketId = "WD-" + Date.now().toString().slice(-7);
+      const record = {
+        type: "CASH OUT",
+        amountPhp: phpPayout,
+        coins: coinsRequested,
+        refNo: ticketId,
+        recipient: `${userNumber} (${userName})`,
+        timestamp: new Date().toLocaleString()
+      };
+
+      gameState.cashOutHistory.unshift(record);
+      localStorage.setItem("superAceCashOutHistory", JSON.stringify(gameState.cashOutHistory));
+
+      AudioEngine.bigWin();
+      spawnGoldParticles(window.innerWidth / 2, window.innerHeight / 2, 45);
+      renderCashInHistory();
+
+      showCashOutFeedback(
+        `✅ Cash Out Submitted! <strong>${coinsRequested.toLocaleString("en-PH")} Coins</strong> redeemed for <strong>₱${phpPayout.toFixed(2)}</strong> to <strong>${userNumber} (${userName})</strong>.<br/>Ticket ID: <span class="underline">${ticketId}</span>`,
+        false
+      );
+      statusTicker.textContent = `Cash Out Requested: -${coinsRequested} Coins (₱${phpPayout.toFixed(2)} via GCash)`;
+    });
+
+    function renderCashInHistory() {
+      const list = document.getElementById("historyList");
+      const combined = [
+        ...gameState.cashInHistory.map((tx) => ({ ...tx, type: "CASH IN" })),
+        ...gameState.cashOutHistory.map((tx) => ({ ...tx, type: "CASH OUT" }))
+      ].sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+      document.getElementById("historyCountBadge").textContent = combined.length;
+
+      if (combined.length === 0) {
+        list.innerHTML = `<p class="text-slate-400 text-center py-6">No wallet transactions yet.</p>`;
+        return;
+      }
+
+      list.innerHTML = combined
+        .map((tx) => {
+          const isCashOut = tx.type === "CASH OUT";
+          return `
+            <div class="bg-slate-800/90 border ${isCashOut ? "border-amber-500/40" : "border-slate-700"} rounded-xl p-3 flex items-center justify-between">
+              <div>
+                <div class="flex items-center gap-1.5 mb-0.5">
+                  <span class="text-[9px] font-black px-1.5 py-0.5 rounded ${isCashOut ? "bg-amber-500/20 text-yellow-300" : "bg-sky-500/20 text-sky-300"}">
+                    ${tx.type}
+                  </span>
+                  <span class="font-extrabold text-white">
+                    ${isCashOut ? `${tx.coins.toLocaleString("en-PH")} Coins → <span class="text-emerald-400">₱${Number(tx.amountPhp).toFixed(2)}</span>` : `₱${tx.amountPhp} → <span class="text-yellow-300">+${tx.coins} Coins</span>`}
+                  </span>
+                </div>
+                <div class="text-[11px] text-slate-300">${isCashOut ? "To:" : "Ref:"} ${isCashOut ? tx.recipient : tx.refNo}</div>
+                <div class="text-[10px] text-slate-500">${tx.refNo} • ${tx.timestamp}</div>
+              </div>
+              <span class="${isCashOut ? "bg-amber-500/20 text-yellow-300 border-amber-500/40" : "bg-emerald-500/20 text-emerald-300 border-emerald-500/40"} border text-[10px] font-bold px-2 py-1 rounded-lg">
+                ${isCashOut ? "Processing" : "Credited"}
+              </span>
             </div>
-            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-bold px-2 py-1 rounded-lg">
-              Credited
-            </span>
-          </div>
-        `
-        )
+          `;
+        })
         .join("");
     }
 
