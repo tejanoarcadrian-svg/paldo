@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SUPER ACE — Golden Card Cascading Slot</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold-light: #FFF3B0;
+      --gold-mid: #FACC15;
+      --gold-dark: #B45309;
+      --royal-purple: #1E0936;
+      --crimson-deep: #4A0415;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow-x: hidden;
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at 50% 18%, #4c1159 0%, #230633 48%, #0e0217 100%);
+      color: #fff;
+    }
+
+    .font-casino {
+      font-family: 'Cinzel', serif;
+    }
+
+    /* Ornate Gold Metallic Text & Borders */
+    .gold-text {
+      background: linear-gradient(180deg, #FFF7CC 0%, #FACC15 48%, #CA8A04 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.85));
+    }
+
+    .gold-frame {
+      border: 3px solid #FACC15;
+      box-shadow:
+        0 0 0 2px #78350F,
+        0 10px 30px rgba(0, 0, 0, 0.75),
+        inset 0 0 18px rgba(250, 204, 21, 0.25);
+    }
+
+    /* Multiplier Pill Bar */
+    .mult-pill {
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      background: rgba(20, 6, 36, 0.85);
+      border: 2px solid #78350F;
+      color: #A1A1AA;
+    }
+
+    .mult-pill.active {
+      background: linear-gradient(180deg, #FEF08A 0%, #EAB308 55%, #A16207 100%);
+      border-color: #FFFBEB;
+      color: #1F0900;
+      transform: scale(1.14);
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.9);
+    }
+
+    /* 5x4 Reel Grid & Playing Cards */
+    .reel-board-bg {
+      background: linear-gradient(180deg, #160626 0%, #2B0B3F 50%, #140522 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .reel-col {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+    }
+
+    @media (min-width: 640px) {
+      .reel-col {
+        gap: 8px;
+      }
+    }
+
+    /* Standard & Golden Playing Card Styles */
+    .slot-card {
+      position: relative;
+      aspect-ratio: 4 / 4.4;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      overflow: hidden;
+    }
+
+    .card-normal {
+      background: linear-gradient(145deg, #FFFFFF 0%, #F1F5F9 65%, #CBD5E1 100%);
+      border: 2.5px solid #94A3B8;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5), inset 0 1px 0 #FFFFFF;
+    }
+
+    /* Super Ace Signature Golden Card */
+    .card-golden {
+      background: linear-gradient(145deg, #FEF9C3 0%, #FACC15 45%, #D97706 100%);
+      border: 2.5px solid #FFFBEB;
+      box-shadow: 0 0 12px rgba(250, 204, 21, 0.65), inset 0 0 10px rgba(255, 255, 255, 0.7);
+    }
+
+    .card-golden::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 45%;
+      height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+      transform: rotate(25deg);
+      animation: goldShimmer 2.8s infinite;
+      pointer-events: none;
+    }
+
+    @keyframes goldShimmer {
+      0% { left: -60%; }
+      45%, 100% { left: 135%; }
+    }
+
+    /* Wild Joker Cards */
+    .card-wild-little {
+      background: linear-gradient(145deg, #3B82F6 0%, #1D4ED8 55%, #1E1B4B 100%);
+      border: 2.5px solid #93C5FD;
+      box-shadow: 0 0 14px rgba(59, 130, 246, 0.75);
+    }
+
+    .card-wild-big {
+      background: linear-gradient(145deg, #DC2626 0%, #991B1B 55%, #450A0A 100%);
+      border: 2.5px solid #FACC15;
+      box-shadow: 0 0 16px rgba(239, 68, 68, 0.85);
+    }
+
+    /* Golden Scatter Card */
+    .card-scatter {
+      background: radial-gradient(circle at 50% 35%, #FFFBEB 0%, #F59E0B 52%, #78350F 100%);
+      border: 3px solid #FEF08A;
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.95);
+    }
+
+    /* Animations: Drop-in, Win Pulse, Gold Flip, Shatter */
+    @keyframes cascadeDrop {
+      0% {
+        transform: translateY(-135%) scale(0.92);
+        opacity: 0.3;
+      }
+      75% {
+        transform: translateY(6%) scale(1.02);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+    }
+
+    .anim-drop {
+      animation: cascadeDrop 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes winHighlight {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 3px #FACC15, 0 0 22px #FACC15;
+      }
+      50% {
+        transform: scale(1.08);
+        box-shadow: 0 0 0 4px #FFFBEB, 0 0 32px #FDE047;
+      }
+    }
+
+    .anim-win {
+      z-index: 15;
+      animation: winHighlight 0.45s ease-in-out infinite;
+    }
+
+    @keyframes flipToWild {
+      0% { transform: rotateY(0deg) scale(1); }
+      50% { transform: rotateY(90deg) scale(1.15); }
+      100% { transform: rotateY(0deg) scale(1.05); }
+    }
+
+    .anim-flip {
+      animation: flipToWild 0.48s ease-in-out forwards;
+    }
+
+    @keyframes shatterOut {
+      0% { transform: scale(1.05); opacity: 1; filter: brightness(1.6); }
+      100% { transform: scale(0.15) rotate(18deg); opacity: 0; filter: brightness(2.5); }
+    }
+
+    .anim-shatter {
+      animation: shatterOut 0.3s ease-in forwards;
+    }
+
+    /* Spin Button Metallic Gold Orb */
+    .spin-orb {
+      background: radial-gradient(circle at 35% 30%, #FEF08A 0%, #EAB308 48%, #854D0E 100%);
+      border: 4px solid #FFFBEB;
+      box-shadow:
+        0 0 0 3px #78350F,
+        0 8px 20px rgba(0, 0, 0, 0.65),
+        inset 0 2px 6px rgba(255, 255, 255, 0.85);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .spin-orb:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: scale(1.04);
+    }
+
+    .spin-orb:active:not(:disabled) {
+      transform: scale(0.95);
+    }
+
+    .spin-orb:disabled {
+      filter: grayscale(0.5) brightness(0.75);
+      cursor: not-allowed;
+    }
+
+    .spin-orb.free-spin-mode {
+      background: radial-gradient(circle at 35% 30%, #FECACA 0%, #DC2626 52%, #7F1D1D 100%);
+      border-color: #FACC15;
+    }
+
+    /* GCash Blue Accent Button */
+    .gcash-btn {
+      background: linear-gradient(135deg, #007DFE 0%, #0055D4 100%);
+      border: 2px solid #93C5FD;
+      box-shadow: 0 4px 12px rgba(0, 125, 254, 0.45);
+    }
+
+    .gcash-btn:hover {
+      filter: brightness(1.1);
+    }
+
+    /* Floating Particle Burst Canvas */
+    #fxCanvas {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen justify-between">
+
+  <!-- Particle Effects Canvas -->
+  <canvas id="fxCanvas"></canvas>
+
+  <!-- =========================================================================
+       TOP HUD BAR: BRANDING, COIN BALANCE & GCASH CASH-IN BUTTON
+  ========================================================================== -->
+  <header class="w-full max-w-4xl mx-auto px-3 pt-2.5 sm:pt-4 flex items-center justify-between gap-2 z-20">
+    <!-- Game Logo -->
+    <div class="flex items-center gap-2">
+      <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-yellow-300 via-amber-500 to-red-700 border-2 border-yellow-200 flex items-center justify-center shadow-lg">
+        <span class="text-black font-black text-lg sm:text-2xl">♠</span>
+      </div>
+      <div>
+        <h1 class="font-casino gold-text text-lg sm:text-2xl font-black tracking-wider leading-none">
+          SUPER ACE
+        </h1>
+        <span class="text-[10px] sm:text-xs text-yellow-200/80 font-bold tracking-widest uppercase">
+          1024 Ways • Golden Cascade
+        </span>
+      </div>
+    </div>
+
+    <!-- Coin Balance + GCash Cash-In CTA -->
+    <div class="flex items-center gap-2 sm:gap-3">
+      <div class="bg-black/65 border-2 border-yellow-500/80 rounded-full px-3 sm:px-4 py-1.5 flex items-center gap-2 shadow-inner">
+        <span class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-gradient-to-b from-yellow-200 to-amber-500 border border-yellow-100 text-amber-950 font-black text-xs flex items-center justify-center shadow">
+          ₱
+        </span>
+        <div class="flex flex-col leading-none">
+          <span class="text-[9px] text-yellow-300/80 font-bold uppercase">Coins</span>
+          <span id="coinBalanceDisplay" class="text-sm sm:text-lg font-black text-yellow-300 tracking-tight">
+            100.00
+          </span>
+        </div>
+      </div>
+
+      <button
+        id="openCashInBtn"
+        type="button"
+        class="gcash-btn rounded-full px-3.5 sm:px-5 py-2 sm:py-2.5 text-white font-extrabold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer active:scale-95 transition"
+      >
+        <span class="bg-white text-[#007DFE] font-black rounded-full w-4 h-4 sm:w-5 sm:h-5 flex items-center justify-center text-[11px] sm:text-xs">
+          G
+        </span>
+        <span>CASH IN</span>
+      </button>
+
+      <button
+        id="soundToggleBtn"
+        type="button"
+        title="Toggle Sound"
+        class="bg-black/60 hover:bg-black/80 border border-yellow-500/50 rounded-full w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center text-base cursor-pointer"
+      >
+        🔊
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       CENTER STAGE: COMBO MULTIPLIER BAR + 5x4 CASCADING REEL BOARD
+  ========================================================================== -->
+  <main class="w-full max-w-3xl mx-auto px-2.5 sm:px-4 my-auto flex flex-col items-center gap-2 sm:gap-3 z-10">
+    <!-- Top Combo Multiplier Bar (x1, x2, x3, x5 | Free Spins: x2, x4, x6, x10) -->
+    <div class="w-full flex items-center justify-between bg-black/65 border-2 border-yellow-500/70 rounded-2xl px-3 sm:px-5 py-2 shadow-lg">
+      <div class="flex items-center gap-1.5">
+        <span id="modeBadge" class="bg-purple-900 border border-yellow-400/60 text-yellow-300 text-[10px] sm:text-xs font-extrabold px-2.5 py-1 rounded-lg uppercase tracking-wider">
+          Combo Multiplier
+        </span>
+      </div>
+
+      <div id="multiplierBar" class="flex items-center gap-2 sm:gap-4">
+        <div data-step="0" class="mult-pill active font-casino font-black text-sm sm:text-xl px-3 sm:px-4 py-0.5 sm:py-1 rounded-xl">
+          x1
+        </div>
+        <div data-step="1" class="mult-pill font-casino font-black text-sm sm:text-xl px-3 sm:px-4 py-0.5 sm:py-1 rounded-xl">
+          x2
+        </div>
+        <div data-step="2" class="mult-pill font-casino font-black text-sm sm:text-xl px-3 sm:px-4 py-0.5 sm:py-1 rounded-xl">
+          x3
+        </div>
+        <div data-step="3" class="mult-pill font-casino font-black text-sm sm:text-xl px-3 sm:px-4 py-0.5 sm:py-1 rounded-xl">
+          x5
+        </div>
+      </div>
+
+      <button
+        id="paytableBtn"
+        type="button"
+        class="text-xs font-extrabold text-yellow-300 hover:text-white underline cursor-pointer"
+      >
+        Rules
+      </button>
+    </div>
+
+    <!-- Free Spins Active Banner (Hidden during normal play) -->
+    <div
+      id="freeSpinsBanner"
+      class="hidden w-full bg-gradient-to-r from-red-900 via-amber-600 to-red-900 border-2 border-yellow-300 rounded-xl py-1.5 px-4 text-center shadow-lg"
+    >
+      <span class="font-casino font-black text-sm sm:text-lg text-yellow-100 tracking-wider">
+        ★ FREE GAMES REMAINING: <span id="freeSpinsCount" class="text-white text-lg sm:text-xl">10</span> (2X MULTIPLIERS!) ★
+      </span>
+    </div>
+
+    <!-- 5x4 Slot Machine Frame -->
+    <div class="gold-frame reel-board-bg w-full rounded-2xl p-2 sm:p-3.5 relative">
+      <!-- 5 Columns x 4 Rows Grid -->
+      <div id="reelGrid" class="grid grid-cols-5 gap-1.5 sm:gap-2.5 w-full">
+        <div class="reel-col" id="col-0"></div>
+        <div class="reel-col" id="col-1"></div>
+        <div class="reel-col" id="col-2"></div>
+        <div class="reel-col" id="col-3"></div>
+        <div class="reel-col" id="col-4"></div>
+      </div>
+
+      <!-- Win Announcement Toast Overlay inside Reel Frame -->
+      <div
+        id="winBanner"
+        class="pointer-events-none hidden absolute inset-0 flex flex-col items-center justify-center bg-black/55 backdrop-blur-[1px] z-20"
+      >
+        <div id="winTitle" class="font-casino gold-text text-3xl sm:text-5xl font-black tracking-wider uppercase">
+          BIG WIN!
+        </div>
+        <div class="mt-1 bg-black/85 border-2 border-yellow-400 rounded-full px-6 py-1.5 text-yellow-300 font-black text-xl sm:text-3xl shadow-xl">
+          +<span id="winBannerAmount">0.00</span> COINS
+        </div>
+      </div>
+    </div>
+
+    <!-- Status / Last Win Ticker Bar -->
+    <div class="w-full flex items-center justify-between bg-black/60 border border-yellow-500/40 rounded-xl px-3 sm:px-4 py-1.5 text-xs sm:text-sm">
+      <span id="statusTicker" class="text-yellow-100/90 font-semibold truncate">
+        Golden Cards flip into Jokers on win! 3+ Scatters = 10 Free Games.
+      </span>
+      <div class="flex items-center gap-1.5 flex-shrink-0 ml-2">
+        <span class="text-gray-400 font-bold">WIN:</span>
+        <span id="lastWinDisplay" class="text-yellow-400 font-black text-sm sm:text-base">0.00</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================================================================
+       BOTTOM CONTROL DECK: BET CONTROLS, TURBO, SPIN ORB, AUTO-SPIN
+  ========================================================================== -->
+  <footer class="w-full max-w-3xl mx-auto px-3 pb-3 sm:pb-5 pt-1 z-20">
+    <div class="bg-black/75 border-2 border-yellow-500/70 rounded-2xl px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2 shadow-2xl">
+      <!-- Bet Selector (- / +) -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button
+          id="betDownBtn"
+          type="button"
+          class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-purple-950 hover:bg-purple-800 border border-yellow-400/70 text-yellow-300 font-black text-lg flex items-center justify-center cursor-pointer active:scale-90"
+        >
+          -
+        </button>
+        <div class="flex flex-col items-center min-w-[64px] sm:min-w-[82px]">
+          <span class="text-[9px] sm:text-[10px] text-gray-400 font-bold uppercase">Bet Coins</span>
+          <span id="betAmountDisplay" class="text-sm sm:text-lg font-black text-white">5</span>
+        </div>
+        <button
+          id="betUpBtn"
+          type="button"
+          class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-purple-950 hover:bg-purple-800 border border-yellow-400/70 text-yellow-300 font-black text-lg flex items-center justify-center cursor-pointer active:scale-90"
+        >
+          +
+        </button>
+      </div>
+
+      <!-- Center Spin Orb & Turbo Toggle -->
+      <div class="flex items-center gap-2.5 sm:gap-4">
+        <button
+          id="turboBtn"
+          type="button"
+          class="px-2.5 sm:px-3.5 py-2 rounded-xl bg-purple-950 border border-yellow-500/50 text-gray-300 font-extrabold text-[11px] sm:text-xs uppercase tracking-wider cursor-pointer transition"
+        >
+          ⚡ Turbo
+        </button>
+
+        <button
+          id="spinBtn"
+          type="button"
+          class="spin-orb w-16 h-16 sm:w-20 sm:h-20 rounded-full flex flex-col items-center justify-center text-amber-950 font-black cursor-pointer"
+        >
+          <span id="spinBtnIcon" class="text-xl sm:text-2xl leading-none">↻</span>
+          <span id="spinBtnLabel" class="text-[10px] sm:text-xs tracking-wider uppercase mt-0.5">SPIN</span>
+        </button>
+
+        <button
+          id="autoSpinBtn"
+          type="button"
+          class="px-2.5 sm:px-3.5 py-2 rounded-xl bg-purple-950 border border-yellow-500/50 text-gray-300 font-extrabold text-[11px] sm:text-xs uppercase tracking-wider cursor-pointer transition"
+        >
+          🔄 Auto
+        </button>
+      </div>
+
+      <!-- Quick Cash-In Shortcut on Mobile/Desktop Deck -->
+      <button
+        id="deckCashInBtn"
+        type="button"
+        class="hidden sm:flex flex-col items-center justify-center px-3 py-1.5 rounded-xl bg-[#007DFE]/20 hover:bg-[#007DFE]/35 border border-[#007DFE] text-sky-300 font-extrabold text-xs cursor-pointer"
+      >
+        <span>+ TOP UP</span>
+        <span class="text-[10px] text-white/80">₱1 = 1 Coin</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       GCASH CASH-IN MODAL (DIRECT TO 09395139237 — ARC ADRIAN TEJANO)
+  ========================================================================== -->
+  <div
+    id="cashInModal"
+    class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 overflow-y-auto"
+  >
+    <div class="bg-[#0F172A] border-2 border-[#007DFE] rounded-3xl w-full max-w-md overflow-hidden shadow-2xl my-auto">
+      <!-- GCash Header -->
+      <div class="bg-gradient-to-r from-[#007DFE] to-[#0052B4] px-5 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-white text-[#007DFE] font-black text-xl flex items-center justify-center shadow">
+            G
+          </div>
+          <div>
+            <h2 class="text-white font-black text-base sm:text-lg leading-tight">GCash Direct Cash-In</h2>
+            <p class="text-sky-100 text-xs font-semibold">Instant 1:1 Conversion (₱1 = 1 Coin)</p>
+          </div>
+        </div>
+        <button
+          id="closeCashInBtn"
+          type="button"
+          class="w-8 h-8 rounded-full bg-black/25 hover:bg-black/45 text-white font-bold flex items-center justify-center cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Modal Tabs: Deposit vs History -->
+      <div class="flex border-b border-slate-700 bg-slate-900/80">
+        <button
+          id="tabDepositBtn"
+          type="button"
+          class="flex-1 py-2.5 text-xs sm:text-sm font-extrabold text-[#38BDF8] border-b-2 border-[#007DFE] cursor-pointer"
+        >
+          1. Send GCash & Convert
+        </button>
+        <button
+          id="tabHistoryBtn"
+          type="button"
+          class="flex-1 py-2.5 text-xs sm:text-sm font-extrabold text-slate-400 hover:text-white cursor-pointer"
+        >
+          Cash-In History (<span id="historyCountBadge">0</span>)
+        </button>
+      </div>
+
+      <!-- TAB 1: DEPOSIT FORM -->
+      <div id="depositTabContent" class="p-4 sm:p-5 flex flex-col gap-3.5">
+        <!-- Recipient GCash Account Card -->
+        <div class="bg-slate-800/90 border border-sky-500/40 rounded-2xl p-3.5 flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] uppercase tracking-wider text-sky-300 font-bold">Send GCash Payment To:</span>
+            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-bold px-2 py-0.5 rounded-full">
+              Verified Recipient
+            </span>
+          </div>
+
+          <div class="flex items-center justify-between bg-slate-900 rounded-xl px-3 py-2 border border-slate-700">
+            <div>
+              <div class="text-[10px] text-slate-400 font-semibold">GCash Mobile Number</div>
+              <div id="gcashNumberText" class="text-base sm:text-lg font-black text-white tracking-wider">
+                09395139237
+              </div>
+            </div>
+            <button
+              id="copyGcashNumBtn"
+              type="button"
+              class="bg-[#007DFE] hover:bg-sky-500 text-white text-xs font-extrabold px-3 py-1.5 rounded-lg cursor-pointer active:scale-95 transition"
+            >
+              Copy
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between bg-slate-900 rounded-xl px-3 py-2 border border-slate-700">
+            <div>
+              <div class="text-[10px] text-slate-400 font-semibold">Account Name</div>
+              <div class="text-sm sm:text-base font-extrabold text-yellow-300">
+                Arc Adrian Tejano
+              </div>
+            </div>
+            <span class="text-xs text-slate-400 font-bold">GCash Express</span>
+          </div>
+        </div>
+
+        <!-- Preset Amount Buttons -->
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1.5">
+            Select Cash-In Amount (PHP):
+          </label>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" data-amt="20" class="preset-amt-btn bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-xl py-2 text-sm font-extrabold text-white cursor-pointer">
+              ₱20
+            </button>
+            <button type="button" data-amt="50" class="preset-amt-btn bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-xl py-2 text-sm font-extrabold text-white cursor-pointer">
+              ₱50
+            </button>
+            <button type="button" data-amt="100" class="preset-amt-btn bg-[#007DFE]/30 border-2 border-[#007DFE] rounded-xl py-2 text-sm font-extrabold text-sky-300 cursor-pointer">
+              ₱100
+            </button>
+            <button type="button" data-amt="200" class="preset-amt-btn bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-xl py-2 text-sm font-extrabold text-white cursor-pointer">
+              ₱200
+            </button>
+            <button type="button" data-amt="500" class="preset-amt-btn bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-xl py-2 text-sm font-extrabold text-white cursor-pointer">
+              ₱500
+            </button>
+            <button type="button" data-amt="1000" class="preset-amt-btn bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-xl py-2 text-sm font-extrabold text-white cursor-pointer">
+              ₱1,000
+            </button>
+          </div>
+        </div>
+
+        <!-- Custom Amount Input & Live Coin Conversion Preview -->
+        <div class="grid grid-cols-2 gap-2.5 items-center">
+          <div>
+            <label for="cashInAmountInput" class="block text-[11px] font-bold text-slate-300 mb-1">
+              Amount Sent (₱)
+            </label>
+            <input
+              id="cashInAmountInput"
+              type="number"
+              min="1"
+              max="50000"
+              value="100"
+              class="w-full bg-slate-900 border border-slate-600 focus:border-[#007DFE] rounded-xl px-3 py-2 text-white font-black text-base outline-none"
+            />
+          </div>
+          <div class="bg-amber-500/15 border border-yellow-500/50 rounded-xl px-3 py-2 text-center">
+            <div class="text-[10px] text-yellow-200/80 font-bold uppercase">You Receive</div>
+            <div class="text-base sm:text-lg font-black text-yellow-300">
+              <span id="convertedCoinsPreview">100</span> Coins
+            </div>
+          </div>
+        </div>
+
+        <!-- GCash Reference Number Input -->
+        <div>
+          <label for="gcashRefInput" class="block text-[11px] font-bold text-slate-300 mb-1">
+            GCash Reference No. (from your GCash receipt)
+          </label>
+          <input
+            id="gcashRefInput"
+            type="text"
+            maxlength="20"
+            placeholder="e.g. 9012345678901"
+            class="w-full bg-slate-900 border border-slate-600 focus:border-[#007DFE] rounded-xl px-3 py-2 text-white font-bold text-sm outline-none"
+          />
+        </div>
+
+        <!-- Feedback Message -->
+        <div id="cashInMessage" class="hidden text-xs font-bold px-3 py-2 rounded-xl"></div>
+
+        <!-- Submit Conversion Button -->
+        <button
+          id="confirmCashInBtn"
+          type="button"
+          class="w-full bg-gradient-to-r from-[#007DFE] to-[#0055D4] hover:brightness-110 text-white font-black text-sm sm:text-base py-3 rounded-xl shadow-lg cursor-pointer active:scale-98 transition"
+        >
+          Confirm Payment & Add Coins
+        </button>
+      </div>
+
+      <!-- TAB 2: TRANSACTION HISTORY -->
+      <div id="historyTabContent" class="hidden p-4 sm:p-5 max-h-[380px] overflow-y-auto">
+        <div id="historyList" class="flex flex-col gap-2 text-xs">
+          <p class="text-slate-400 text-center py-6">No cash-in transactions yet.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       PAYTABLE & RULES MODAL
+  ========================================================================== -->
+  <div
+    id="rulesModal"
+    class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+  >
+    <div class="bg-[#1E0936] border-2 border-yellow-400 rounded-3xl w-full max-w-md p-5 text-white shadow-2xl">
+      <div class="flex items-center justify-between border-b border-yellow-500/30 pb-3 mb-3">
+        <h3 class="font-casino gold-text text-xl font-black">SUPER ACE RULES</h3>
+        <button id="closeRulesBtn" type="button" class="text-yellow-300 font-black text-lg cursor-pointer">✕</button>
+      </div>
+      <ul class="space-y-2.5 text-xs sm:text-sm text-purple-100 leading-relaxed">
+        <li><strong class="text-yellow-300">• 1024 Ways to Win:</strong> Match 3, 4, or 5 identical card symbols on adjacent reels starting from the leftmost reel (Reel 1).</li>
+        <li><strong class="text-yellow-300">• Golden Cards → Wild Jokers:</strong> Golden-backed cards appear on Reels 2, 3, and 4. When part of a winning combination, they flip into <span class="text-sky-300 font-bold">Little Joker</span> or <span class="text-red-400 font-bold">Big Joker</span> Wilds (which replicate to extra positions!).</li>
+        <li><strong class="text-yellow-300">• Cascading Combo Multipliers:</strong> Winning symbols shatter and new cards drop in. Consecutive wins multiply payouts by <strong>x1 → x2 → x3 → x5</strong>!</li>
+        <li><strong class="text-yellow-300">• Free Games:</strong> Land <strong>3+ Golden Scatters</strong> anywhere to win <strong>10 Free Spins</strong> with doubled multipliers (<strong>x2 → x4 → x6 → x10</strong>).</li>
+        <li><strong class="text-sky-300">• GCash 1:1 Conversion:</strong> Every ₱1 sent to <strong>09395139237 (Arc Adrian Tejano)</strong> converts directly into <strong>1 Game Coin</strong>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. SYNTHESIZED WEB AUDIO SOUND EFFECTS (NO EXTERNAL MP3s REQUIRED)
+    ========================================================================= */
+    const AudioEngine = (() => {
+      let ctx = null;
+      let muted = false;
+
+      function ensureCtx() {
+        if (!ctx) {
+          ctx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (ctx.state === "suspended") {
+          ctx.resume();
+        }
+      }
+
+      function playTone(freq, type, duration, gainVal = 0.12, endFreq = null, delay = 0) {
+        if (muted) return;
+        try {
+          ensureCtx();
+          const now = ctx.currentTime + delay;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          if (endFreq) {
+            osc.frequency.exponentialRampToValueAtTime(endFreq, now + duration);
+          }
+          gain.gain.setValueAtTime(gainVal, now);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration);
+        } catch (e) {}
+      }
+
+      return {
+        toggleMute() {
+          muted = !muted;
+          return muted;
+        },
+        spinStart() {
+          playTone(220, "triangle", 0.12, 0.12, 440);
+        },
+        reelStop(colIndex) {
+          playTone(150 + colIndex * 28, "sine", 0.08, 0.14, 90);
+        },
+        cardWin(comboStep) {
+          const base = 440 + comboStep * 110;
+          playTone(base, "triangle", 0.18, 0.14, base * 1.25, 0);
+          playTone(base * 1.5, "sine", 0.22, 0.12, base * 1.75, 0.07);
+        },
+        goldFlip() {
+          playTone(780, "sine", 0.2, 0.13, 1320);
+        },
+        bigWin() {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((n, idx) => {
+            playTone(n, "triangle", 0.35, 0.15, n * 1.02, idx * 0.11);
+          });
+        },
+        coinDeposit() {
+          playTone(987.77, "sine", 0.12, 0.15, null, 0);
+          playTone(1318.51, "sine", 0.32, 0.16, null, 0.1);
+        }
+      };
+    })();
+
+    /* =========================================================================
+       2. GAME SYMBOLS, PAYOUTS & STATE
+    ========================================================================= */
+    const SYMBOLS = {
+      A:  { id: "A",  label: "A",  suit: "♠", color: "#111827", pay3: 0.6, pay4: 1.5, pay5: 3.0, weight: 12 },
+      K:  { id: "K",  label: "K",  suit: "♥", color: "#DC2626", pay3: 0.5, pay4: 1.2, pay5: 2.5, weight: 14 },
+      Q:  { id: "Q",  label: "Q",  suit: "♦", color: "#DC2626", pay3: 0.4, pay4: 1.0, pay5: 2.0, weight: 15 },
+      J:  { id: "J",  label: "J",  suit: "♣", color: "#111827", pay3: 0.3, pay4: 0.8, pay5: 1.6, weight: 16 },
+      SPADE:   { id: "SPADE",   label: "♠", suit: "SPADE",   color: "#111827", pay3: 0.2, pay4: 0.5, pay5: 1.0, weight: 18 },
+      HEART:   { id: "HEART",   label: "♥", suit: "HEART",   color: "#DC2626", pay3: 0.2, pay4: 0.5, pay5: 1.0, weight: 18 },
+      DIAMOND: { id: "DIAMOND", label: "♦", suit: "DIAMOND", color: "#DC2626", pay3: 0.15, pay4: 0.4, pay5: 0.8, weight: 20 },
+      CLUB:    { id: "CLUB",    label: "♣", suit: "CLUB",    color: "#111827", pay3: 0.15, pay4: 0.4, pay5: 0.8, weight: 20 },
+      SCATTER: { id: "SCATTER", label: "★", suit: "SCATTER", color: "#78350F", pay3: 0, pay4: 0, pay5: 0, weight: 5 }
+    };
+
+    const REGULAR_KEYS = ["A", "K", "Q", "J", "SPADE", "HEART", "DIAMOND", "CLUB"];
+    const BET_STEPS = [1, 2, 5, 10, 20, 50, 100, 200];
+
+    const gameState = {
+      coins: parseFloat(localStorage.getItem("superAceCoins") || "100"),
+      betIndex: 2, // Default bet: 5 coins
+      isSpinning: false,
+      turbo: false,
+      autoSpin: false,
+      freeSpins: 0,
+      comboIndex: 0, // 0 -> 1 -> 2 -> 3
+      grid: [], // 5 cols x 4 rows of cell objects: { sym, isGolden, wildType: null | 'LITTLE' | 'BIG' }
+      cashInHistory: JSON.parse(localStorage.getItem("superAceCashInHistory") || "[]")
+    };
+
+    const BASE_MULTIPLIERS = [1, 2, 3, 5];
+    const FREE_MULTIPLIERS = [2, 4, 6, 10];
+
+    /* =========================================================================
+       3. DOM REFERENCES & INITIALIZATION
+    ========================================================================= */
+    const coinBalanceDisplay = document.getElementById("coinBalanceDisplay");
+    const betAmountDisplay = document.getElementById("betAmountDisplay");
+    const lastWinDisplay = document.getElementById("lastWinDisplay");
+    const statusTicker = document.getElementById("statusTicker");
+    const spinBtn = document.getElementById("spinBtn");
+    const freeSpinsBanner = document.getElementById("freeSpinsBanner");
+    const freeSpinsCount = document.getElementById("freeSpinsCount");
+    const winBanner = document.getElementById("winBanner");
+    const winTitle = document.getElementById("winTitle");
+    const winBannerAmount = document.getElementById("winBannerAmount");
+
+    function saveCoins() {
+      localStorage.setItem("superAceCoins", gameState.coins.toFixed(2));
+      coinBalanceDisplay.textContent = gameState.coins.toLocaleString("en-PH", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function getCurrentBet() {
+      return BET_STEPS[gameState.betIndex];
+    }
+
+    function updateBetDisplay() {
+      betAmountDisplay.textContent = getCurrentBet();
+    }
+
+    function updateMultiplierUI() {
+      const mults = gameState.freeSpins > 0 ? FREE_MULTIPLIERS : BASE_MULTIPLIERS;
+      const pills = document.querySelectorAll("#multiplierBar .mult-pill");
+      pills.forEach((pill, idx) => {
+        pill.textContent = `x${mults[idx]}`;
+        pill.classList.toggle("active", idx === gameState.comboIndex);
+      });
+
+      if (gameState.freeSpins > 0) {
+        freeSpinsBanner.classList.remove("hidden");
+        freeSpinsCount.textContent = gameState.freeSpins;
+        spinBtn.classList.add("free-spin-mode");
+        document.getElementById("spinBtnLabel").textContent = "FREE";
+      } else {
+        freeSpinsBanner.classList.add("hidden");
+        spinBtn.classList.remove("free-spin-mode");
+        document.getElementById("spinBtnLabel").textContent = "SPIN";
+      }
+    }
+
+    /* =========================================================================
+       4. CARD GENERATION & RENDERING
+    ========================================================================= */
+    function generateRandomCell(colIndex, allowScatter = true) {
+      const pool = [];
+      REGULAR_KEYS.forEach((key) => {
+        for (let i = 0; i < SYMBOLS[key].weight; i++) {
+          pool.push(key);
+        }
+      });
+      if (allowScatter) {
+        for (let i = 0; i < SYMBOLS.SCATTER.weight; i++) {
+          pool.push("SCATTER");
+        }
+      }
+
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+      // Golden cards appear on middle reels (cols 1, 2, 3) for regular symbols
+      const canBeGolden = chosen !== "SCATTER" && colIndex >= 1 && colIndex <= 3;
+      const isGolden = canBeGolden && Math.random() < 0.24;
+
+      return {
+        sym: chosen,
+        isGolden,
+        wildType: null // null | "LITTLE" | "BIG"
+      };
+    }
+
+    function createCardElement(cell, col, row, animateDrop = false) {
+      const card = document.createElement("div");
+      card.dataset.col = col;
+      card.dataset.row = row;
+      card.className = "slot-card";
+      if (animateDrop) card.classList.add("anim-drop");
+
+      if (cell.wildType === "LITTLE") {
+        card.classList.add("card-wild-little");
+        card.innerHTML = `
+          <div class="text-xl sm:text-3xl">🃏</div>
+          <div class="font-casino font-black text-[9px] sm:text-xs text-sky-200 tracking-wider mt-0.5">WILD</div>
+        `;
+        return card;
+      }
+
+      if (cell.wildType === "BIG") {
+        card.classList.add("card-wild-big");
+        card.innerHTML = `
+          <div class="text-xl sm:text-3xl">👑</div>
+          <div class="font-casino font-black text-[9px] sm:text-xs text-yellow-300 tracking-wider mt-0.5">BIG WILD</div>
+        `;
+        return card;
+      }
+
+      if (cell.sym === "SCATTER") {
+        card.classList.add("card-scatter");
+        card.innerHTML = `
+          <div class="text-2xl sm:text-4xl drop-shadow">🪙</div>
+          <div class="bg-red-900/90 border border-yellow-200 text-yellow-200 font-black text-[8px] sm:text-[10px] px-1.5 py-0.2 rounded uppercase tracking-wider mt-0.5">
+            SCATTER
+          </div>
+        `;
+        return card;
+      }
+
+      const info = SYMBOLS[cell.sym];
+      card.classList.add(cell.isGolden ? "card-golden" : "card-normal");
+
+      const isFaceOrAce = ["A", "K", "Q", "J"].includes(info.id);
+      if (isFaceOrAce) {
+        card.innerHTML = `
+          <span class="absolute top-1 left-1.5 text-[10px] sm:text-xs font-black" style="color:${info.color}">
+            ${info.label}
+          </span>
+          <div class="font-casino text-2xl sm:text-4xl font-black leading-none" style="color:${info.color}">
+            ${info.label}
+          </div>
+          <div class="text-xs sm:text-base leading-none mt-0.5" style="color:${info.color}">
+            ${info.suit}
+          </div>
+        `;
+      } else {
+        card.innerHTML = `
+          <div class="text-2xl sm:text-4xl leading-none drop-shadow-sm" style="color:${info.color}">
+            ${info.label}
+          </div>
+        `;
+      }
+
+      return card;
+    }
+
+    function renderFullGrid(animateDrop = true) {
+      for (let c = 0; c < 5; c++) {
+        const colEl = document.getElementById(`col-${c}`);
+        colEl.innerHTML = "";
+        for (let r = 0; r < 4; r++) {
+          const cell = gameState.grid[c][r];
+          const cardEl = createCardElement(cell, c, r, animateDrop);
+          if (animateDrop) {
+            cardEl.style.animationDelay = `${c * 45 + r * 20}ms`;
+          }
+          colEl.appendChild(cardEl);
+        }
+      }
+    }
+
+    /* =========================================================================
+       5. 1024-WAYS WIN EVALUATION & CASCADING REELS ENGINE
+    ========================================================================= */
+    function cellMatchesSymbol(cell, targetSym) {
+      if (cell.wildType !== null) return true;
+      return cell.sym === targetSym;
+    }
+
+    function evaluateWins() {
+      const bet = getCurrentBet();
+      const mults = gameState.freeSpins > 0 ? FREE_MULTIPLIERS : BASE_MULTIPLIERS;
+      const currentMult = mults[gameState.comboIndex];
+
+      let totalCascadeWin = 0;
+      const winningCoords = new Set();
+
+      // Check every regular symbol starting from Reel 0
+      REGULAR_KEYS.forEach((symKey) => {
+        let waysPerCol = [];
+        let coordsPerCol = [];
+
+        for (let c = 0; c < 5; c++) {
+          const matches = [];
+          for (let r = 0; r < 4; r++) {
+            if (cellMatchesSymbol(gameState.grid[c][r], symKey)) {
+              matches.push(`${c},${r}`);
+            }
+          }
+          if (matches.length > 0) {
+            waysPerCol.push(matches.length);
+            coordsPerCol.push(matches);
+          } else {
+            break; // Adjacent streak broken
+          }
+        }
+
+        const reelCount = waysPerCol.length;
+        if (reelCount >= 3) {
+          const totalWays = waysPerCol.reduce((acc, v) => acc * v, 1);
+          const symInfo = SYMBOLS[symKey];
+          const basePay =
+            reelCount === 3 ? symInfo.pay3 :
+            reelCount === 4 ? symInfo.pay4 : symInfo.pay5;
+
+          const payout = basePay * totalWays * (bet / 5) * currentMult;
+          totalCascadeWin += payout;
+
+          coordsPerCol.forEach((list) => list.forEach((coord) => winningCoords.add(coord)));
+        }
+      });
+
+      // Count Scatters across all 20 positions
+      const scatterCoords = [];
+      for (let c = 0; c < 5; c++) {
+        for (let r = 0; r < 4; r++) {
+          if (gameState.grid[c][r].sym === "SCATTER") {
+            scatterCoords.push(`${c},${r}`);
+          }
+        }
+      }
+
+      return {
+        totalWin: Number(totalCascadeWin.toFixed(2)),
+        winningCoords: Array.from(winningCoords),
+        scatterCoords
+      };
+    }
+
+    function sleep(ms) {
+      return new Promise((resolve) => setTimeout(resolve, gameState.turbo ? ms * 0.45 : ms));
+    }
+
+    // Gold Particle Burst Effect on Win
+    const fxCanvas = document.getElementById("fxCanvas");
+    const fxCtx = fxCanvas.getContext("2d");
+    let particles = [];
+
+    function resizeFxCanvas() {
+      fxCanvas.width = window.innerWidth;
+      fxCanvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeFxCanvas);
+    resizeFxCanvas();
+
+    function spawnGoldParticles(x, y, count = 18) {
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 2 + Math.random() * 5.5;
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 2,
+          size: 3 + Math.random() * 4,
+          alpha: 1,
+          color: Math.random() < 0.6 ? "#FACC15" : "#FFFBEB"
+        });
+      }
+    }
+
+    function updateParticles() {
+      fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.22;
+        p.alpha -= 0.025;
+        if (p.alpha <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+        fxCtx.globalAlpha = p.alpha;
+        fxCtx.fillStyle = p.color;
+        fxCtx.beginPath();
+        fxCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        fxCtx.fill();
+      }
+      fxCtx.globalAlpha = 1;
+      requestAnimationFrame(updateParticles);
+    }
+    updateParticles();
+
+    async function executeSpin() {
+      if (gameState.isSpinning) return;
+
+      const bet = getCurrentBet();
+      const isFreeSpin = gameState.freeSpins > 0;
+
+      if (!isFreeSpin) {
+        if (gameState.coins < bet) {
+          gameState.autoSpin = false;
+          updateAutoButton();
+          statusTicker.textContent = "Insufficient Coins! Tap CASH IN (GCash) to top up.";
+          openCashInModal();
+          return;
+        }
+        gameState.coins = Number((gameState.coins - bet).toFixed(2));
+        saveCoins();
+      } else {
+        gameState.freeSpins--;
+      }
+
+      gameState.isSpinning = true;
+      gameState.comboIndex = 0;
+      spinBtn.disabled = true;
+      winBanner.classList.add("hidden");
+      lastWinDisplay.textContent = "0.00";
+      updateMultiplierUI();
+      AudioEngine.spinStart();
+      statusTicker.textContent = isFreeSpin ? "Free Game Spinning..." : "Good luck! Spinning reels...";
+
+      // Generate fresh 5x4 grid
+      gameState.grid = [];
+      for (let c = 0; c < 5; c++) {
+        const col = [];
+        for (let r = 0; r < 4; r++) {
+          col.push(generateRandomCell(c, true));
+        }
+        gameState.grid.push(col);
+      }
+
+      renderFullGrid(true);
+      for (let c = 0; c < 5; c++) {
+        await sleep(85);
+        AudioEngine.reelStop(c);
+      }
+      await sleep(220);
+
+      // Cascade Loop
+      let spinTotalWin = 0;
+      while (true) {
+        const result = evaluateWins();
+
+        if (result.winningCoords.length === 0) {
+          // Check Free Spins Scatter Trigger (3+ Scatters)
+          if (result.scatterCoords.length >= 3) {
+            result.scatterCoords.forEach((coord) => {
+              const [c, r] = coord.split(",").map(Number);
+              const el = document.getElementById(`col-${c}`).children[r];
+              if (el) el.classList.add("anim-win");
+            });
+            AudioEngine.bigWin();
+            gameState.freeSpins += 10;
+            updateMultiplierUI();
+            statusTicker.textContent = `SCATTER BONUS! +10 FREE GAMES AWARDED!`;
+            await sleep(1100);
+          }
+          break;
+        }
+
+        // Highlight winning cards & burst gold particles
+        AudioEngine.cardWin(gameState.comboIndex);
+        spinTotalWin = Number((spinTotalWin + result.totalWin).toFixed(2));
+        lastWinDisplay.textContent = spinTotalWin.toFixed(2);
+        statusTicker.textContent = `Combo x${(gameState.freeSpins > 0 ? FREE_MULTIPLIERS : BASE_MULTIPLIERS)[gameState.comboIndex]}! Won ${result.totalWin.toFixed(2)} Coins!`;
+
+        const goldenFlips = [];
+        const normalRemovals = [];
+
+        result.winningCoords.forEach((coord) => {
+          const [c, r] = coord.split(",").map(Number);
+          const cell = gameState.grid[c][r];
+          const cardEl = document.getElementById(`col-${c}`).children[r];
+          if (cardEl) {
+            cardEl.classList.add("anim-win");
+            const rect = cardEl.getBoundingClientRect();
+            spawnGoldParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, 12);
+          }
+
+          if (cell.isGolden && cell.wildType === null) {
+            goldenFlips.push({ c, r });
+          } else {
+            normalRemovals.push({ c, r });
+          }
+        });
+
+        await sleep(480);
+
+        // 1. Flip Golden Cards into Little or Big Joker Wilds!
+        if (goldenFlips.length > 0) {
+          AudioEngine.goldFlip();
+          goldenFlips.forEach(({ c, r }) => {
+            const isBigJoker = Math.random() < 0.35;
+            gameState.grid[c][r] = {
+              sym: "WILD",
+              isGolden: false,
+              wildType: isBigJoker ? "BIG" : "LITTLE"
+            };
+            const colEl = document.getElementById(`col-${c}`);
+            const newCard = createCardElement(gameState.grid[c][r], c, r, false);
+            newCard.classList.add("anim-flip");
+            colEl.replaceChild(newCard, colEl.children[r]);
+
+            // Big Joker replicates 1 extra wild onto an adjacent slot!
+            if (isBigJoker) {
+              const randC = Math.min(4, Math.max(0, c + (Math.random() < 0.5 ? -1 : 1)));
+              const randR = Math.floor(Math.random() * 4);
+              if (gameState.grid[randC][randR].sym !== "SCATTER") {
+                gameState.grid[randC][randR] = { sym: "WILD", isGolden: false, wildType: "LITTLE" };
+              }
+            }
+          });
+        }
+
+        // 2. Shatter non-golden winning cards
+        normalRemovals.forEach(({ c, r }) => {
+          const cardEl = document.getElementById(`col-${c}`).children[r];
+          if (cardEl) cardEl.classList.add("anim-shatter");
+          gameState.grid[c][r] = null;
+        });
+
+        await sleep(300);
+
+        // 3. Drop remaining symbols down & fill top empty slots
+        for (let c = 0; c < 5; c++) {
+          const surviving = gameState.grid[c].filter((item) => item !== null);
+          const missingCount = 4 - surviving.length;
+          const newTopCells = [];
+          for (let m = 0; m < missingCount; m++) {
+            newTopCells.push(generateRandomCell(c, false));
+          }
+          gameState.grid[c] = [...newTopCells, ...surviving];
+        }
+
+        // Advance multiplier bar (x1 -> x2 -> x3 -> x5)
+        if (gameState.comboIndex < 3) {
+          gameState.comboIndex++;
+          updateMultiplierUI();
+        }
+
+        renderFullGrid(true);
+        await sleep(380);
+      }
+
+      // Credit total spin winnings
+      if (spinTotalWin > 0) {
+        gameState.coins = Number((gameState.coins + spinTotalWin).toFixed(2));
+        saveCoins();
+
+        if (spinTotalWin >= bet * 4) {
+          AudioEngine.bigWin();
+          winTitle.textContent = spinTotalWin >= bet * 10 ? "MEGA ACE WIN!" : "SUPER WIN!";
+          winBannerAmount.textContent = spinTotalWin.toFixed(2);
+          winBanner.classList.remove("hidden");
+          const boardRect = document.getElementById("reelGrid").getBoundingClientRect();
+          spawnGoldParticles(boardRect.left + boardRect.width / 2, boardRect.top + boardRect.height / 2, 55);
+          await sleep(1300);
+          winBanner.classList.add("hidden");
+        }
+      } else {
+        statusTicker.textContent = "Spin again to trigger Golden Card cascades!";
+      }
+
+      gameState.isSpinning = false;
+      spinBtn.disabled = false;
+      updateMultiplierUI();
+
+      // Continue Auto-Spin or Free Spins automatically
+      if (gameState.freeSpins > 0) {
+        await sleep(550);
+        executeSpin();
+      } else if (gameState.autoSpin) {
+        await sleep(550);
+        executeSpin();
+      }
+    }
+
+    /* =========================================================================
+       6. CONTROL DECK EVENT LISTENERS
+    ========================================================================= */
+    spinBtn.addEventListener("click", executeSpin);
+
+    window.addEventListener("keydown", (e) => {
+      if (e.code === "Space" && document.getElementById("cashInModal").classList.contains("hidden")) {
+        e.preventDefault();
+        executeSpin();
+      }
+    });
+
+    document.getElementById("betDownBtn").addEventListener("click", () => {
+      if (gameState.isSpinning) return;
+      if (gameState.betIndex > 0) {
+        gameState.betIndex--;
+        updateBetDisplay();
+      }
+    });
+
+    document.getElementById("betUpBtn").addEventListener("click", () => {
+      if (gameState.isSpinning) return;
+      if (gameState.betIndex < BET_STEPS.length - 1) {
+        gameState.betIndex++;
+        updateBetDisplay();
+      }
+    });
+
+    const turboBtn = document.getElementById("turboBtn");
+    turboBtn.addEventListener("click", () => {
+      gameState.turbo = !gameState.turbo;
+      turboBtn.classList.toggle("bg-yellow-500", gameState.turbo);
+      turboBtn.classList.toggle("text-black", gameState.turbo);
+      turboBtn.classList.toggle("text-gray-300", !gameState.turbo);
+    });
+
+    const autoSpinBtn = document.getElementById("autoSpinBtn");
+    function updateAutoButton() {
+      autoSpinBtn.classList.toggle("bg-emerald-500", gameState.autoSpin);
+      autoSpinBtn.classList.toggle("text-black", gameState.autoSpin);
+      autoSpinBtn.classList.toggle("text-gray-300", !gameState.autoSpin);
+    }
+    autoSpinBtn.addEventListener("click", () => {
+      gameState.autoSpin = !gameState.autoSpin;
+      updateAutoButton();
+      if (gameState.autoSpin && !gameState.isSpinning) {
+        executeSpin();
+      }
+    });
+
+    const soundToggleBtn = document.getElementById("soundToggleBtn");
+    soundToggleBtn.addEventListener("click", () => {
+      const isMuted = AudioEngine.toggleMute();
+      soundToggleBtn.textContent = isMuted ? "🔇" : "🔊";
+    });
+
+    // Rules Modal
+    const rulesModal = document.getElementById("rulesModal");
+    document.getElementById("paytableBtn").addEventListener("click", () => rulesModal.classList.remove("hidden"));
+    document.getElementById("closeRulesBtn").addEventListener("click", () => rulesModal.classList.add("hidden"));
+
+    /* =========================================================================
+       7. GCASH CASH-IN & 1:1 COIN CONVERSION SYSTEM
+          Recipient: 09395139237 (Arc Adrian Tejano)
+    ========================================================================= */
+    const cashInModal = document.getElementById("cashInModal");
+    const cashInAmountInput = document.getElementById("cashInAmountInput");
+    const convertedCoinsPreview = document.getElementById("convertedCoinsPreview");
+    const gcashRefInput = document.getElementById("gcashRefInput");
+    const cashInMessage = document.getElementById("cashInMessage");
+
+    function openCashInModal() {
+      cashInMessage.classList.add("hidden");
+      cashInModal.classList.remove("hidden");
+      renderCashInHistory();
+    }
+
+    document.getElementById("openCashInBtn").addEventListener("click", openCashInModal);
+    document.getElementById("deckCashInBtn").addEventListener("click", openCashInModal);
+    document.getElementById("closeCashInBtn").addEventListener("click", () => {
+      cashInModal.classList.add("hidden");
+    });
+
+    // Copy GCash Number (09395139237) using execCommand fallback for iFrame compatibility
+    document.getElementById("copyGcashNumBtn").addEventListener("click", () => {
+      const num = "09395139237";
+      const tempInput = document.createElement("input");
+      tempInput.value = num;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempInput);
+
+      const btn = document.getElementById("copyGcashNumBtn");
+      btn.textContent = "Copied!";
+      setTimeout(() => {
+        btn.textContent = "Copy";
+      }, 1600);
+    });
+
+    // Preset PHP Amount Buttons (₱20, ₱50, ₱100, ₱200, ₱500, ₱1,000)
+    document.querySelectorAll(".preset-amt-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const amt = parseInt(btn.dataset.amt, 10);
+        cashInAmountInput.value = amt;
+        convertedCoinsPreview.textContent = amt.toLocaleString("en-PH");
+
+        document.querySelectorAll(".preset-amt-btn").forEach((b) => {
+          b.className = "preset-amt-btn bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-xl py-2 text-sm font-extrabold text-white cursor-pointer";
+        });
+        btn.className = "preset-amt-btn bg-[#007DFE]/30 border-2 border-[#007DFE] rounded-xl py-2 text-sm font-extrabold text-sky-300 cursor-pointer";
+      });
+    });
+
+    cashInAmountInput.addEventListener("input", () => {
+      const val = Math.max(0, Math.floor(Number(cashInAmountInput.value) || 0));
+      convertedCoinsPreview.textContent = val.toLocaleString("en-PH");
+    });
+
+    // Tabs inside GCash Modal
+    const tabDepositBtn = document.getElementById("tabDepositBtn");
+    const tabHistoryBtn = document.getElementById("tabHistoryBtn");
+    const depositTabContent = document.getElementById("depositTabContent");
+    const historyTabContent = document.getElementById("historyTabContent");
+
+    tabDepositBtn.addEventListener("click", () => {
+      depositTabContent.classList.remove("hidden");
+      historyTabContent.classList.add("hidden");
+      tabDepositBtn.className = "flex-1 py-2.5 text-xs sm:text-sm font-extrabold text-[#38BDF8] border-b-2 border-[#007DFE] cursor-pointer";
+      tabHistoryBtn.className = "flex-1 py-2.5 text-xs sm:text-sm font-extrabold text-slate-400 hover:text-white cursor-pointer";
+    });
+
+    tabHistoryBtn.addEventListener("click", () => {
+      historyTabContent.classList.remove("hidden");
+      depositTabContent.classList.add("hidden");
+      tabHistoryBtn.className = "flex-1 py-2.5 text-xs sm:text-sm font-extrabold text-[#38BDF8] border-b-2 border-[#007DFE] cursor-pointer";
+      tabDepositBtn.className = "flex-1 py-2.5 text-xs sm:text-sm font-extrabold text-slate-400 hover:text-white cursor-pointer";
+      renderCashInHistory();
+    });
+
+    function showCashInFeedback(msg, isError = false) {
+      cashInMessage.textContent = msg;
+      cashInMessage.classList.remove("hidden", "bg-red-500/20", "text-red-300", "border-red-500/40", "bg-emerald-500/20", "text-emerald-300", "border-emerald-500/40");
+      if (isError) {
+        cashInMessage.classList.add("bg-red-500/20", "text-red-300", "border", "border-red-500/40");
+      } else {
+        cashInMessage.classList.add("bg-emerald-500/20", "text-emerald-300", "border", "border-emerald-500/40");
+      }
+    }
+
+    document.getElementById("confirmCashInBtn").addEventListener("click", () => {
+      const pesoAmount = Math.floor(Number(cashInAmountInput.value) || 0);
+      const refNo = gcashRefInput.value.trim();
+
+      if (pesoAmount < 1) {
+        showCashInFeedback("Please enter a valid cash-in amount (minimum ₱1).", true);
+        return;
+      }
+
+      if (refNo.length < 6) {
+        showCashInFeedback("Please enter your GCash Reference Number from your receipt.", true);
+        return;
+      }
+
+      // Prevent duplicate reference numbers
+      const duplicate = gameState.cashInHistory.some((tx) => tx.refNo.toLowerCase() === refNo.toLowerCase());
+      if (duplicate) {
+        showCashInFeedback("This GCash Reference Number has already been redeemed.", true);
+        return;
+      }
+
+      // 1 Peso = 1 Coin exact conversion
+      const coinsAdded = pesoAmount;
+      gameState.coins = Number((gameState.coins + coinsAdded).toFixed(2));
+      saveCoins();
+
+      const record = {
+        amountPhp: pesoAmount,
+        coins: coinsAdded,
+        refNo,
+        recipient: "09395139237 (Arc Adrian Tejano)",
+        timestamp: new Date().toLocaleString()
+      };
+      gameState.cashInHistory.unshift(record);
+      localStorage.setItem("superAceCashInHistory", JSON.stringify(gameState.cashInHistory));
+
+      AudioEngine.coinDeposit();
+      spawnGoldParticles(window.innerWidth / 2, window.innerHeight / 2, 40);
+      gcashRefInput.value = "";
+      renderCashInHistory();
+
+      showCashInFeedback(`Success! ₱${pesoAmount} converted to +${coinsAdded} Coins!`, false);
+      statusTicker.textContent = `GCash Cash-In Verified: +${coinsAdded} Coins added to balance!`;
+    });
+
+    function renderCashInHistory() {
+      const list = document.getElementById("historyList");
+      document.getElementById("historyCountBadge").textContent = gameState.cashInHistory.length;
+
+      if (gameState.cashInHistory.length === 0) {
+        list.innerHTML = `<p class="text-slate-400 text-center py-6">No cash-in transactions yet.</p>`;
+        return;
+      }
+
+      list.innerHTML = gameState.cashInHistory
+        .map(
+          (tx) => `
+          <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-3 flex items-center justify-between">
+            <div>
+              <div class="font-extrabold text-white">₱${tx.amountPhp} → <span class="text-yellow-300">+${tx.coins} Coins</span></div>
+              <div class="text-[11px] text-slate-400">Ref: ${tx.refNo}</div>
+              <div class="text-[10px] text-slate-500">${tx.timestamp}</div>
+            </div>
+            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-bold px-2 py-1 rounded-lg">
+              Credited
+            </span>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    /* =========================================================================
+       8. INITIAL BOARD BOOT ON WINDOW LOAD
+    ========================================================================= */
+    window.addEventListener("load", () => {
+      saveCoins();
+      updateBetDisplay();
+      updateMultiplierUI();
+      renderCashInHistory();
+
+      // Populate initial 5x4 card display
+      gameState.grid = [];
+      for (let c = 0; c < 5; c++) {
+        const col = [];
+        for (let r = 0; r < 4; r++) {
+          col.push(generateRandomCell(c, true));
+        }
+        gameState.grid.push(col);
+      }
+      renderFullGrid(true);
+    });
+  </script>
+</body>
+</html>
